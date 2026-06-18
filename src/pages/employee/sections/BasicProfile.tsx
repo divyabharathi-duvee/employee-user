@@ -38,6 +38,7 @@ export const BasicProfile = ({ employee, onUpdateEmployee }: Props) => {
 
   const startEditing = () => {
     setFormData({
+      name: employee.name,
       phoneNumber: employee.phoneNumber,
       email: employee.email || '',
       address: employee.address || '',
@@ -136,6 +137,7 @@ export const BasicProfile = ({ employee, onUpdateEmployee }: Props) => {
           </h3>
           {isEditing ? (
             <div className="space-y-3">
+              <InputField label="Phone Number" value={formData.name || ''} onChange={(v) => setFormData(prev => ({ ...prev, name: v }))} />
               <InputField label="Phone Number" value={formData.phoneNumber || ''} onChange={(v) => setFormData(prev => ({ ...prev, phoneNumber: v }))} />
               <InputField label="Email Address" value={formData.email || ''} onChange={(v) => setFormData(prev => ({ ...prev, email: v }))} />
               <div className="flex flex-col gap-1">
