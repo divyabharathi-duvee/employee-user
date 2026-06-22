@@ -3,7 +3,8 @@ import { User, Phone, Mail, MapPin, Heart, GraduationCap, Languages, CreditCard,
 import { Card } from '../../../components/Card';
 import type { Employee } from '../../../types';
 
-interface Props { employee: Employee; onUpdateEmployee?: (fields: Partial<Employee>) => void; }
+interface Props { employee: Employee; 
+ onUpdateEmployee?: (fields: Partial<Employee>) => void; }
 
 const InfoRow = ({ icon: Icon, label, value }: { icon: any; label: string; value: string }) => (
   <div className="flex items-start gap-4 py-3 border-b border-gray-50 last:border-0">

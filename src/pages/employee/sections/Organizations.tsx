@@ -1,12 +1,16 @@
 import { Building2, MapPin, Phone, Mail, Calendar, Briefcase, FileText, Download } from 'lucide-react';
 import { Card } from '../../../components/Card';
 import type { Employee } from '../../../types';
+import { Search } from 'lucide-react';
+import { companies } from '../../../constants/companies';
 
 interface Props {
   employee: Employee;
   view: 'current' | 'previous';
   onDownloadCertificate: () => void;
 }
+
+
 
 const InfoRow = ({ icon: Icon, label, value }: { icon: any; label: string; value: string }) => (
   <div className="flex items-start gap-4 py-3 border-b border-gray-50 last:border-0">
@@ -38,17 +42,38 @@ export const Organizations = ({ employee, view, onDownloadCertificate }: Props) 
 
         {/* Company Banner */}
         <Card>
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-md flex-shrink-0">
-              <Building2 className="w-8 h-8 text-white" />
+          <div className="flex justify-between items-start">
+
+            {/* Left Section */}
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-md flex-shrink-0">
+                <Building2 className="w-8 h-8 text-white" />
+              </div>
+
+              <div>
+                <h2 className="text-xl font-bold text-gray-900">
+                  {company?.companyName || "N/A"}
+                </h2>
+                <p className="text-blue-600 text-sm font-medium">
+                  {company?.businessCategory || "Technology"}
+                </p>
+
+                <span className="inline-block text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full mt-1 font-medium">
+                  Current Employer
+                </span>
+              </div>
             </div>
-            <div>
-              <h2 className="text-xl font-bold text-gray-900">{company?.companyName || 'N/A'}</h2>
-              <p className="text-blue-600 text-sm font-medium">{company?.businessCategory || 'Technology'}</p>
-              <span className="inline-block text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full mt-1 font-medium">
-                Current Employer
-              </span>
+
+            {/* Right Section */}
+            <div className="flex items-center border rounded-lg px-3 py-2">
+              <Search size={18} className="text-gray-500 mr-2" />
+              <input
+                type="text"
+                placeholder="Search Company Here"
+                className="outline-none text-sm w-70"
+              />
             </div>
+
           </div>
         </Card>
 
@@ -81,7 +106,7 @@ export const Organizations = ({ employee, view, onDownloadCertificate }: Props) 
                 value={employee.status.toUpperCase()}
               />
             </div>
-
+{/* 
             {canDownload && (
               <button
                 onClick={onDownloadCertificate}
@@ -90,7 +115,7 @@ export const Organizations = ({ employee, view, onDownloadCertificate }: Props) 
                 <Download className="w-4 h-4" />
                 Download Certificate
               </button>
-            )}
+            )} */}
           </Card>
         </div>
       </div>
