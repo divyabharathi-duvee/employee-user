@@ -13,6 +13,7 @@ import { AlertTriangle } from 'lucide-react';
 import { Card } from '../../components/Card';
 import { Button } from '../../components/Button';
 import type { Employee } from '../../types';
+import SearchOrganizations from '../../pages/employee/sections/SearchOrganizations';
 
 export const EmployeeDashboard = () => {
   const navigate = useNavigate();
@@ -29,6 +30,7 @@ export const EmployeeDashboard = () => {
     'overview',
     'profile',
     'organization',
+    'searchOrganizations',
     'achievements',
     'feedback',
   ];
@@ -133,6 +135,7 @@ export const EmployeeDashboard = () => {
         />
       ),
       'achievements': <Achievements />,
+      'searchOrganizations': <SearchOrganizations/>,
       'feedback': <FeedbackSection />,
     };
 

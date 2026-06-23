@@ -84,14 +84,7 @@ export const EmployeeOverview = ({ employee, onSectionChange, onAcknowledge, onD
             <p className="text-gray-500 text-sm mt-1">
               {(employee as any).companyId?.companyName || 'N/A'}
             </p>
-            {/* <div className="flex flex-wrap gap-2 mt-3 justify-center sm:justify-start">
-              <span className={`text-xs px-3 py-1 rounded-full border font-medium ${getStatusColor(employee.status)}`}>
-                {employee.status.toUpperCase()}
-              </span>
-              <span className="text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-200 font-medium">
-                {employee.verificationStatus || 'Unverified'}
-              </span>
-            </div> */}
+           
           </div>
         </div>
       </Card>

@@ -5,13 +5,15 @@ import { employeePortalAPI } from '../../services/employeePortalAPI';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import {
   LayoutDashboard, User, Briefcase, Building2, Trophy,
-  MessageSquare, Lock, LogOut, Menu, ChevronDown, ChevronRight
+  MessageSquare, Lock, LogOut, Menu, ChevronDown, ChevronRight,
+  Search
 } from 'lucide-react';
 
 export type EmployeeSection =
   | 'overview'
   | 'profile'
   | 'organization'
+  | 'searchOrganizations'
   | 'achievements'
   | 'feedback';
 
@@ -42,6 +44,7 @@ export const EmployeeSidebarLayout = ({
     { id: 'overview', label: t('employeePortal.overview'), icon: LayoutDashboard },
     { id: 'profile', label: t('employeePortal.myProfile'), icon: User },
     { id: 'organization', label: t('employeePortal.organizations'), icon: Building2 },
+    { id: 'searchOrganizations', label: t('employeePortal.searchCompany'), icon: Search},
     { id: 'achievements', label: t('employeePortal.achievements'), icon: Trophy },
     { id: 'feedback', label: t('employeePortal.feedback'), icon: MessageSquare },
   ];

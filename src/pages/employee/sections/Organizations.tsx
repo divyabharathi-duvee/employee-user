@@ -1,7 +1,6 @@
 import { Building2, MapPin, Phone, Mail, Calendar, Briefcase, FileText, Download } from 'lucide-react';
 import { Card } from '../../../components/Card';
 import type { Employee } from '../../../types';
-import { Search } from 'lucide-react';
 import { companies } from '../../../constants/companies';
 
 interface Props {
@@ -65,14 +64,14 @@ export const Organizations = ({ employee, view, onDownloadCertificate }: Props) 
             </div>
 
             {/* Right Section */}
-            <div className="flex items-center border rounded-lg px-3 py-2">
+            {/* <div className="flex items-center border rounded-lg px-3 py-2">
               <Search size={18} className="text-gray-500 mr-2" />
               <input
                 type="text"
                 placeholder="Search Company Here"
                 className="outline-none text-sm w-70"
               />
-            </div>
+            </div> */}
 
           </div>
         </Card>
