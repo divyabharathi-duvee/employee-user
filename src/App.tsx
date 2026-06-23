@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ToastProvider } from './contexts/ToastContext';
-<<<<<<< HEAD
 import { EmployeeLogin } from './pages/employee/EmployeeLogin';
 import { EmployeeSetup } from './pages/employee/EmployeeSetup';
 import { EmployeeDashboard } from './pages/employee/EmployeeDashboard';
@@ -25,21 +24,4 @@ function App() {
   );
 }
 
-=======
-import {router} from "../src/services/router"
-import { RouterProvider } from 'react-router-dom';
-
-
-function App() {
-
-  return (
-  
-    <>
-    <ToastProvider>
-    <RouterProvider router={router}/>
-    </ToastProvider>
-    </>
-  );
-}
->>>>>>> main
 export default App;

@@ -1,9 +1,5 @@
 import { useState, useEffect } from 'react';
-<<<<<<< HEAD
 import { useNavigate } from 'react-router-dom';
-=======
-import { useNavigate, useParams } from 'react-router-dom';
->>>>>>> main
 import { employeePortalAPI } from '../../services/employeePortalAPI';
 import { EmployeeSidebarLayout } from '../../components/employee/EmployeeSidebarLayout';
 import type { EmployeeSection } from '../../components/employee/EmployeeSidebarLayout';
@@ -13,65 +9,25 @@ import { ProfessionalProfile } from './sections/ProfessionalProfile';
 import { Organizations } from './sections/Organizations';
 import { Achievements } from './sections/Achievements';
 import { FeedbackSection } from './sections/FeedbackSection';
-<<<<<<< HEAD
 import { DocumentsSection } from './sections/DocumentsSection';
-=======
->>>>>>> main
 import { AlertTriangle } from 'lucide-react';
 import { Card } from '../../components/Card';
 import { Button } from '../../components/Button';
 import type { Employee } from '../../types';
-<<<<<<< HEAD
 
 export const EmployeeDashboard = () => {
   const navigate = useNavigate();
   const [employee, setEmployee] = useState<Employee | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState<EmployeeSection>('overview');
-=======
-import SearchOrganizations from '../../pages/employee/sections/SearchOrganizations';
-
-export const EmployeeDashboard = () => {
-  const navigate = useNavigate();
-  
-  const { section } = useParams<{ section: string }>();
-  
-  const [employee, setEmployee] = useState<Employee | null>(null);
-  const [loading, setLoading] = useState(true);
->>>>>>> main
   const [showDisputeModal, setShowDisputeModal] = useState(false);
   const [disputeReason, setDisputeReason] = useState('');
   const [disputeLoading, setDisputeLoading] = useState(false);
 
-<<<<<<< HEAD
-=======
-  const validSections: EmployeeSection[] = [
-    'overview',
-    'profile',
-    'organization',
-    'searchOrganizations',
-    'achievements',
-    'feedback',
-  ];
-
->>>>>>> main
   useEffect(() => {
     fetchProfile();
   }, []);
 
-<<<<<<< HEAD
-=======
-  useEffect(() => {
-    if (!section || !validSections.includes(section as EmployeeSection)) {
-      navigate('/employee/dashboard/overview', { replace: true });
-    }
-  }, [section, navigate]);
-
-  const currentSection = validSections.includes(section as EmployeeSection)
-    ? (section as EmployeeSection)
-    : 'overview';
-
->>>>>>> main
   const fetchProfile = async () => {
     try {
       const data = await employeePortalAPI.getProfile();
@@ -126,7 +82,6 @@ export const EmployeeDashboard = () => {
     }
   };
 
-<<<<<<< HEAD
   const renderSection = () => {
     switch (activeSection) {
       case 'overview':
@@ -158,47 +113,6 @@ export const EmployeeDashboard = () => {
     }
   };
 
-=======
-
-  const renderCurrentView = () => {
-    const viewMap: Record<EmployeeSection, React.ReactNode> = {
-      'overview': (
-        <EmployeeOverview
-          employee={employee!}
-          onSectionChange={(targetSection) => navigate(`/employee/dashboard/${targetSection}`)}
-          onAcknowledge={handleAcknowledge}
-          onDispute={() => setShowDisputeModal(true)}
-          onDownloadCertificate={handleDownloadCertificate}
-        />
-      ),
-      'profile': (
-        <div className="space-y-6">
-          <BasicProfile
-            employee={employee!}
-            onUpdateEmployee={(fields) => setEmployee(prev => prev ? { ...prev, ...fields } : null)}
-          />
-          <ProfessionalProfile
-            employee={employee!}
-            onUpdateEmployee={(fields) => setEmployee(prev => prev ? { ...prev, ...fields } : null)}
-          />
-        </div>
-      ),
-      'organization': (
-        <Organizations
-          employee={employee!}
-          view="current"
-          onDownloadCertificate={handleDownloadCertificate}
-        />
-      ),
-      'achievements': <Achievements />,
-      'searchOrganizations': <SearchOrganizations/>,
-      'feedback': <FeedbackSection />,
-    };
-
-    return viewMap[currentSection] || <div className="p-6">Section Not Found</div>;
-  };
->>>>>>> main
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -227,7 +141,6 @@ export const EmployeeDashboard = () => {
 
   return (
     <>
-<<<<<<< HEAD
       <EmployeeSidebarLayout
         activeSection={activeSection}
         onSectionChange={setActiveSection}
@@ -238,18 +151,6 @@ export const EmployeeDashboard = () => {
       </EmployeeSidebarLayout>
 
       {/* Dispute Modal */}
-=======
-    
-      <EmployeeSidebarLayout
-        activeSection={currentSection}
-        employeeName={employee.name}
-        employeeDesignation={employee.designation}
-      >
-        {renderCurrentView()}
-      </EmployeeSidebarLayout>
-
-      {/* Dispute Modal Component */}
->>>>>>> main
       {showDisputeModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-2xl max-w-md w-full p-6">
@@ -280,8 +181,4 @@ export const EmployeeDashboard = () => {
       )}
     </>
   );
-<<<<<<< HEAD
 };
-=======
-};
->>>>>>> main

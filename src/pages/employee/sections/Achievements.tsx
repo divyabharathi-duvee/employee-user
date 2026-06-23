@@ -1,6 +1,5 @@
 import { Trophy, Star, Award, Target, TrendingUp, Share2 } from 'lucide-react';
 import { Card } from '../../../components/Card';
-<<<<<<< HEAD
 
 const MOCK_ACHIEVEMENTS = [
   {
@@ -40,10 +39,6 @@ const MOCK_ACHIEVEMENTS = [
     category: 'Leadership',
   },
 ];
-=======
-import {MOCK_ACHIEVEMENTS} from '../../../constants/achievementsConstant';
-
->>>>>>> main
 
 const STATS = [
   { label: 'Total Awards', value: '3', icon: Trophy, color: 'text-yellow-500' },
