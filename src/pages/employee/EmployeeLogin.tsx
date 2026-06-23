@@ -152,12 +152,12 @@ export const EmployeeLogin = () => {
               >
                 First time user? Activate your portal
               </Link>
-              {/* <Link
+              <Link
                 to="/login"
                 className="block text-sm text-gray-600 hover:text-gray-800"
               >
                 HR Login →
-              </Link> */}
+              </Link>
             </div>
           </div>
 
