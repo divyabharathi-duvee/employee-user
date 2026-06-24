@@ -3,7 +3,8 @@ import { User, Phone, Mail, MapPin, Heart, GraduationCap, Languages, CreditCard,
 import { Card } from '../../../components/Card';
 import type { Employee } from '../../../types';
 
-interface Props { employee: Employee; onUpdateEmployee?: (fields: Partial<Employee>) => void; }
+interface Props { employee: Employee; 
+ onUpdateEmployee?: (fields: Partial<Employee>) => void; }
 
 const InfoRow = ({ icon: Icon, label, value }: { icon: any; label: string; value: string }) => (
   <div className="flex items-start gap-4 py-3 border-b border-gray-50 last:border-0">
@@ -38,6 +39,7 @@ export const BasicProfile = ({ employee, onUpdateEmployee }: Props) => {
 
   const startEditing = () => {
     setFormData({
+      name: employee.name,
       phoneNumber: employee.phoneNumber,
       email: employee.email || '',
       address: employee.address || '',
@@ -136,6 +138,7 @@ export const BasicProfile = ({ employee, onUpdateEmployee }: Props) => {
           </h3>
           {isEditing ? (
             <div className="space-y-3">
+              <InputField label="Phone Number" value={formData.name || ''} onChange={(v) => setFormData(prev => ({ ...prev, name: v }))} />
               <InputField label="Phone Number" value={formData.phoneNumber || ''} onChange={(v) => setFormData(prev => ({ ...prev, phoneNumber: v }))} />
               <InputField label="Email Address" value={formData.email || ''} onChange={(v) => setFormData(prev => ({ ...prev, email: v }))} />
               <div className="flex flex-col gap-1">

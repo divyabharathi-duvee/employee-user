@@ -84,14 +84,7 @@ export const EmployeeOverview = ({ employee, onSectionChange, onAcknowledge, onD
             <p className="text-gray-500 text-sm mt-1">
               {(employee as any).companyId?.companyName || 'N/A'}
             </p>
-            <div className="flex flex-wrap gap-2 mt-3 justify-center sm:justify-start">
-              <span className={`text-xs px-3 py-1 rounded-full border font-medium ${getStatusColor(employee.status)}`}>
-                {employee.status.toUpperCase()}
-              </span>
-              <span className="text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-200 font-medium">
-                {employee.verificationStatus || 'Unverified'}
-              </span>
-            </div>
+           
           </div>
         </div>
       </Card>
@@ -166,21 +159,15 @@ export const EmployeeOverview = ({ employee, onSectionChange, onAcknowledge, onD
             <h3 className="font-semibold text-gray-900 flex items-center gap-2">
               <Building2 className="w-5 h-5 text-blue-600" /> Current Organization
             </h3>
-            <button onClick={() => onSectionChange('current-org')} className="text-sm text-blue-600 hover:underline">Details</button>
+            <button onClick={() => onSectionChange('organization')} className="text-sm text-blue-600 hover:underline">Details</button>
           </div>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <span className="text-gray-500">Company</span>
-              <span className="font-medium text-gray-900">{(employee as any).companyId?.companyName || 'N/A'}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-500">Joined</span>
-              <span className="font-medium text-gray-900">{formatDate(employee.joiningDate)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-500">Role</span>
-              <span className="font-medium text-gray-900">{employee.designation}</span>
-            </div>
+          <div className="flex justify-between">
+            <span className="text-gray-500">Joined</span>
+            <span className="font-medium text-gray-900">{formatDate(employee.joiningDate)}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-gray-500">Role</span>
+            <span className="font-medium text-gray-900">{employee.designation}</span>
           </div>
         </Card>
 

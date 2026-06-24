@@ -1,44 +1,7 @@
 import { Trophy, Star, Award, Target, TrendingUp, Share2 } from 'lucide-react';
 import { Card } from '../../../components/Card';
+import {MOCK_ACHIEVEMENTS} from '../../../constants/achievementsConstant';
 
-const MOCK_ACHIEVEMENTS = [
-  {
-    id: 1,
-    title: 'Employee of the Month',
-    description: 'Recognized for outstanding performance and dedication during April 2026',
-    icon: '🏆',
-    color: 'bg-yellow-50 border-yellow-200',
-    iconBg: 'bg-yellow-100',
-    badge: 'bg-yellow-100 text-yellow-700',
-    badgeText: 'Top Performer',
-    date: 'April 2026',
-    category: 'Performance',
-  },
-  {
-    id: 2,
-    title: '3-Year Milestone',
-    description: 'Celebrated 3 years of valuable contributions to the organization',
-    icon: '⭐',
-    color: 'bg-blue-50 border-blue-200',
-    iconBg: 'bg-blue-100',
-    badge: 'bg-blue-100 text-blue-700',
-    badgeText: 'Loyalty Award',
-    date: 'March 2026',
-    category: 'Milestone',
-  },
-  {
-    id: 3,
-    title: 'Project Excellence Award',
-    description: 'Successfully led and delivered a critical project ahead of schedule',
-    icon: '🎯',
-    color: 'bg-green-50 border-green-200',
-    iconBg: 'bg-green-100',
-    badge: 'bg-green-100 text-green-700',
-    badgeText: 'Leadership',
-    date: 'January 2026',
-    category: 'Leadership',
-  },
-];
 
 const STATS = [
   { label: 'Total Awards', value: '3', icon: Trophy, color: 'text-yellow-500' },
