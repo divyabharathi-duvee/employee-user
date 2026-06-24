@@ -15,7 +15,8 @@ export type EmployeeSection =
   | 'organization'
   | 'searchOrganizations'
   | 'achievements'
-  | 'feedback';
+  | 'feedback'
+  | 'documents';
 
 interface NavItem {
   id: EmployeeSection;
@@ -47,6 +48,7 @@ export const EmployeeSidebarLayout = ({
     { id: 'searchOrganizations', label: t('employeePortal.searchCompany'), icon: Search},
     { id: 'achievements', label: t('employeePortal.achievements'), icon: Trophy },
     { id: 'feedback', label: t('employeePortal.feedback'), icon: MessageSquare },
+    { id: 'documents', label: t('employeePortal.documents'), icon: MessageSquare }
   ];
 
   const handleLogout = () => {

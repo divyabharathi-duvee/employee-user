@@ -14,6 +14,7 @@ import { Card } from '../../components/Card';
 import { Button } from '../../components/Button';
 import type { Employee } from '../../types';
 import SearchOrganizations from '../../pages/employee/sections/SearchOrganizations';
+import { DocumentsSection } from './sections/DocumentsSection';
 
 export const EmployeeDashboard = () => {
   const navigate = useNavigate();
@@ -33,6 +34,7 @@ export const EmployeeDashboard = () => {
     'searchOrganizations',
     'achievements',
     'feedback',
+    'documents',
   ];
 
   useEffect(() => {
@@ -137,6 +139,7 @@ export const EmployeeDashboard = () => {
       'achievements': <Achievements />,
       'searchOrganizations': <SearchOrganizations/>,
       'feedback': <FeedbackSection />,
+      'documents':<DocumentsSection/>
     };
 
     return viewMap[currentSection] || <div className="p-6">Section Not Found</div>;
