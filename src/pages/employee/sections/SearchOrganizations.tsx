@@ -1,29 +1,33 @@
-import { Search } from 'lucide-react';
+import { Building2, Search } from 'lucide-react';
 import { companies } from '../../../constants/companies';
-import { Star } from 'lucide-react';
+import { useState } from 'react';
 
 export default function SearchOrganizations() {
 
-    const getLogoColor = (logo:any) => {
-        const firstLetter = logo.charAt(0).toUpperCase();
+    const [data, setData] = useState("");
+    console.log(setData)
+   
 
-        if (['A', 'B', 'C', 'D'].includes(firstLetter))
-            return 'bg-[#C9C3F5]';
+    // const getLogoColor = (logo:any) => {
+    //     const firstLetter = logo.charAt(0).toUpperCase();
 
-        if (['E', 'F', 'G', 'H'].includes(firstLetter))
-            return 'bg-[#F5C3A3]';
+    //     if (['A', 'B', 'C', 'D'].includes(firstLetter))
+    //         return 'bg-[#C9C3F5]';
 
-        if (['I', 'J', 'K', 'L'].includes(firstLetter))
-            return 'bg-[#A3F5D4]';
+    //     if (['E', 'F', 'G', 'H'].includes(firstLetter))
+    //         return 'bg-[#F5C3A3]';
 
-        if (['M', 'N', 'O', 'P'].includes(firstLetter))
-            return 'bg-[#A3D4F5]';
+    //     if (['I', 'J', 'K', 'L'].includes(firstLetter))
+    //         return 'bg-[#A3F5D4]';
 
-        if (['Q', 'R', 'S', 'T'].includes(firstLetter))
-            return 'bg-[#F5A3C3]';
+    //     if (['M', 'N', 'O', 'P'].includes(firstLetter))
+    //         return 'bg-[#A3D4F5]';
 
-        return 'bg-gray-300';
-    };
+    //     if (['Q', 'R', 'S', 'T'].includes(firstLetter))
+    //         return 'bg-[#F5A3C3]';
+
+    //     return 'bg-gray-300';
+    // };
 
    
 
@@ -44,17 +48,26 @@ export default function SearchOrganizations() {
                     <input
                         placeholder="Search Company"
                         className='text-black pl-9 pr-4 py-2.5 w-100 
-                 rounded-lg shadow focus:outline-none'/>
+                 rounded-lg shadow focus:outline-none'
+                 type='text'
+                 value={data}
+                 onChange={(e) => console.log(e.target.value)}/>
                 </div>
             </div>
 
-             <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center">
-              <Star className="w-12 h-12 text-gray-200 mx-auto mb-3" />
+             <div className="bg-white rounded-2xl border border-gray-200 p-12 mt-50 text-center ">
+              <Building2 className="w-12 h-12 text-gray-200 mx-auto mb-3" />
               <p className="text-gray-500 font-medium">No Companies yet</p>
-              <p className="text-gray-400 text-sm mt-1">Be the first to share a review</p>
+              <p className="text-gray-400 text-sm mt-1">Go search the Company</p>
             </div>
 
-            {/* Card */}
+            
+
+        </div>
+    )
+};
+
+{/* Card */}
             {/* <div>
                 <div className='space-y-4 w-200 mt-10 gap-4 shadow'>
                     {companies.map((company) => (
@@ -94,7 +107,3 @@ export default function SearchOrganizations() {
                     ))}
                 </div>
             </div> */}
-
-        </div>
-    )
-};
