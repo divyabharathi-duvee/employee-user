@@ -5,7 +5,6 @@ import { EmployeeSidebarLayout } from '../../components/employee/EmployeeSidebar
 import type { EmployeeSection } from '../../components/employee/EmployeeSidebarLayout';
 import { EmployeeOverview } from './sections/EmployeeOverview';
 import { BasicProfile } from './sections/BasicProfile';
-import { ProfessionalProfile } from './sections/ProfessionalProfile';
 import { Organizations } from './sections/Organizations';
 import { Achievements } from './sections/Achievements';
 import { FeedbackSection } from './sections/FeedbackSection';
@@ -43,7 +42,7 @@ export const EmployeeDashboard = () => {
 
   useEffect(() => {
     if (!section || !validSections.includes(section as EmployeeSection)) {
-      navigate('/employee/dashboard/overview', { replace: true });
+      navigate('/overview', { replace: true });
     }
   }, [section, navigate]);
 
@@ -111,7 +110,7 @@ export const EmployeeDashboard = () => {
       'overview': (
         <EmployeeOverview
           employee={employee!}
-          onSectionChange={(targetSection) => navigate(`/employee/dashboard/${targetSection}`)}
+          onSectionChange={(targetSection) => navigate(`/${targetSection}`)}
           onAcknowledge={handleAcknowledge}
           onDispute={() => setShowDisputeModal(true)}
           onDownloadCertificate={handleDownloadCertificate}
@@ -123,10 +122,7 @@ export const EmployeeDashboard = () => {
             employee={employee!}
             onUpdateEmployee={(fields) => setEmployee(prev => prev ? { ...prev, ...fields } : null)}
           />
-          <ProfessionalProfile
-            employee={employee!}
-            onUpdateEmployee={(fields) => setEmployee(prev => prev ? { ...prev, ...fields } : null)}
-          />
+          
         </div>
       ),
       'organization': (
@@ -164,7 +160,7 @@ export const EmployeeDashboard = () => {
             <AlertTriangle className="w-16 h-16 text-red-600 mx-auto mb-4" />
             <h2 className="text-xl font-bold text-gray-900 mb-2">Profile Not Found</h2>
             <p className="text-gray-600 mb-4">Unable to load your profile.</p>
-            <Button onClick={() => navigate('/employee/login')}>Back to Login</Button>
+            <Button onClick={() => navigate('/login')}>Back to Login</Button>
           </div>
         </Card>
       </div>

@@ -84,7 +84,7 @@ export const EmployeeChangePassword = () => {
       <div className="bg-white shadow-sm border-b">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <Button
-            onClick={() => navigate('/employee/dashboard')}
+            onClick={() => navigate('/overview')}
             variant="ghost"
             size="sm"
           >
@@ -176,7 +176,7 @@ export const EmployeeChangePassword = () => {
                   </Button>
                   <Button
                     type="button"
-                    onClick={() => navigate('/employee/dashboard')}
+                    onClick={() => navigate('/overview')}
                     variant="outline"
                     className="flex-1"
                   >

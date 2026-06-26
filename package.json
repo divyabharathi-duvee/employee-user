@@ -10,8 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "antd": "^6.4.5",
     "axios": "^1.6.5",
     "clsx": "^2.1.1",
+    "dayjs": "^1.11.21",
     "i18next": "^25.8.18",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",
