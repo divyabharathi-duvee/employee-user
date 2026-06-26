@@ -4,11 +4,12 @@ import { EmployeeDashboard } from '../pages/employee/EmployeeDashboard';
 import { EmployeeChangePassword } from '../pages/employee/EmployeeChangePassword';
 import ErrorPage from '../components/ErrorPage';
 import { createBrowserRouter } from 'react-router-dom';
+import Company from "../pages/employee/sections/Company";
 
 
 export   const router = createBrowserRouter([
     {
-      path:'/employee/login',
+      path:'/login',
       element:<EmployeeLogin/>,
       errorElement:<ErrorPage/>
     },
@@ -18,16 +19,20 @@ export   const router = createBrowserRouter([
       element:<EmployeeLogin/>
     },
     {
-      path:"/employee/setup" ,
+      path:"/setup" ,
       element:<EmployeeSetup />
     },
     
     {
-      path: "/employee/dashboard/:section?",
+      path: "/:section?",
       element: <EmployeeDashboard />
     },
     {
-      path:"/employee/change-password",
+      path:"/searchOrganizations/company",
+      element: <Company />
+    },
+    {
+      path:"/change-password",
       element:<EmployeeChangePassword />
     }
 

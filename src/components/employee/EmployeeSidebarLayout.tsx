@@ -6,7 +6,7 @@ import { LanguageSwitcher } from '../LanguageSwitcher';
 import {
   LayoutDashboard, User, Briefcase, Building2, Trophy,
   MessageSquare, Lock, LogOut, Menu, ChevronDown, ChevronRight,
-  Search
+  Search,FileText 
 } from 'lucide-react';
 
 export type EmployeeSection =
@@ -48,12 +48,12 @@ export const EmployeeSidebarLayout = ({
     { id: 'searchOrganizations', label: t('employeePortal.searchCompany'), icon: Search},
     { id: 'achievements', label: t('employeePortal.achievements'), icon: Trophy },
     { id: 'feedback', label: t('employeePortal.feedback'), icon: MessageSquare },
-    { id: 'documents', label: t('employeePortal.documents'), icon: MessageSquare }
+    { id: 'documents', label: t('employeePortal.documents'), icon: FileText  }
   ];
 
   const handleLogout = () => {
     employeePortalAPI.logout();
-    navigate('/employee/login');
+    navigate('/login');
   };
 
   const getNavLinkClass = (isActive: boolean) =>
@@ -84,7 +84,7 @@ export const EmployeeSidebarLayout = ({
           return (
             <NavLink
               key={item.id}
-              to={`/employee/dashboard/${item.id}`}
+              to={`/${item.id}`}
               className={({ isActive }) => getNavLinkClass(isActive)}
               onClick={() => setSidebarOpen(false)}
             >
@@ -99,7 +99,7 @@ export const EmployeeSidebarLayout = ({
       <div className="px-3 py-4 border-t border-gray-100 space-y-1">
         <LanguageSwitcher variant="sidebar" />
         <button
-          onClick={() => navigate('/employee/change-password')}
+          onClick={() => navigate('/change-password')}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
           <Lock className="w-5 h-5" />

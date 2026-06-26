@@ -61,7 +61,7 @@ export const EmployeeLogin = () => {
 
     try {
       await employeePortalAPI.login(formData.aadharNumber, formData.password);
-      navigate('/employee/dashboard');
+      navigate('/dashboard');
     } catch (error: any) {
       const errorMsg = error.response?.data?.message || 'Login failed. Please try again.';
       setGeneralError(errorMsg);
