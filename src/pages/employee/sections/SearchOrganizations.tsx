@@ -1,120 +1,138 @@
 import { Building2, Search, Eye, Landmark, MapPin, Phone, Users, CircleCheck } from 'lucide-react';
 import { companies } from '../../../constants/companies';
 import { useState } from 'react';
-import {  useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export default function SearchOrganizations() {
+  const [data, setData] = useState("");
+  const router = useNavigate();
 
-    const [data, setData] = useState("");
-    const router = useNavigate();
+  const filteredCompany =
+    data.trim() === ""
+      ? []
+      : companies.filter((filterCompany) =>
+          filterCompany.name.toLowerCase().includes(data.toLowerCase())
+        );
 
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
 
-    const getLogoColor = (logo: string) => {
-        const firstLetter = logo.charAt(0).toUpperCase();
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-gray-900">Search Company</h1>
+        <p className="text-gray-400 text-sm mt-1">Find your companies here...</p>
+      </div>
 
-        if (['A', 'B', 'C', 'D'].includes(firstLetter))
-            return 'bg-[#C9C3F5]';
+      {/* Search bar */}
+      <div className="relative mb-6 max-w-xl">
+        <Search
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
+        />
+        <input
+          placeholder="Search Company"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded
+                     text-sm text-gray-800 placeholder:text-gray-400
+                     focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400
+                     transition-all shadow-sm"
+          value={data}
+          onChange={(e) => setData(e.target.value)}
+        />
+      </div>
 
-        if (['E', 'F', 'G', 'H'].includes(firstLetter))
-            return 'bg-[#F5C3A3]';
-
-        if (['I', 'J', 'K', 'L'].includes(firstLetter))
-            return 'bg-[#A3F5D4]';
-
-        if (['M', 'N', 'O', 'P'].includes(firstLetter))
-            return 'bg-[#A3D4F5]';
-
-        if (['Q', 'R', 'S', 'T'].includes(firstLetter))
-            return 'bg-[#F5A3C3]';
-
-        return 'bg-gray-300';
-    };
-
-    const filteredCompany =
-        data.trim() === ""
-            ? []
-            : companies.filter((filterCompany) =>
-                filterCompany.name.toLowerCase().includes(data.toLowerCase())
-            );
-
-    return (
-        <div>
-            <div className='grid px-3'>
-                <div className=''>
-                    <h1 className='text-2xl font-bold'>Search Company</h1>
-                    <p className='text-[#757D8B] text-sm'>Find your Companies here...</p>
-                </div>
-
-                <div className='relative mt-8'>
-                    <Search
-                        className='absolute left-3 top-[50%] -translate-y-1/2
-                 w-4 h-4 text-[#155DFC]  pointer-events-none '
-                    />
-                    <input
-                        placeholder="Search Company"
-                        className='text-black pl-9 pr-4 py-2.5 w-150 rounded-lg shadow focus:outline-none'
-                        value={data}
-                        onChange={(e) => setData(e.target.value)} />
-                </div>
-            </div>
-
-            {data.trim() === "" ? (
-                <div className="bg-white min-h-screen rounded-2xl border border-gray-200 p-12 mt-10 ml-2 text-center">
-                    <Building2 className="w-12 h-12 text-gray-200 mx-auto mb-3" />
-                    <p className="text-gray-500 font-medium">No Companies Yet</p>
-                    <p className="text-gray-400 text-sm mt-1">Go search for a company</p>
-                </div>
-            ) : filteredCompany.length === 0 ? (
-                <div className="bg-white rounded-2xl border border-gray-200 p-12 mt-10 ml-2 text-center">
-                    <p className="text-gray-500 font-medium">No Companies Found</p>
-                </div>
-            ) : null}
-
-            {/* Company card */}
-
-            {/*new  */}
-            <div>
-                {filteredCompany.map((filtercompany) => (
-                    <div
-                        key={filtercompany.id}
-                        className='bg-white  text-sm flex w-210 justify-between items-center shadow-xl mt-10 ml-2 rounded-2xl p-3'>
-
-                        {/* logo */}
-                        <div className='flex gap-3 items-center'>
-                            <div className={`h-15 w-15   rounded-lg flex items-center justify-center text-black text-xl font-bold ${getLogoColor(filtercompany?.logo)}`}>
-                                <img src="" alt="" />
-                                {filtercompany?.logo}
-                            </div>
-                            <div className='flex flex-col gap-1'>
-                                <h1 className='text-lg font-bold'>{filtercompany.name}</h1>
-                                <p>{filtercompany.industry}</p>
-                                <span className='flex gap-1'><MapPin size={14} className='text-[#DE3E3E] mt-1' /> {filtercompany.location}</span>
-                                <span className='flex gap-1'><Landmark size={14} className='text-[#FFAE6E]
-                                mt-1' /> {filtercompany.gst}</span>
-
-                            </div>
-                        </div>
-                        {/* data */}
-
-                        <div className='flex flex-col gap-1'>
-                            <p className='flex gap-2'><Phone size={14} className='text-[#155DFC] mt-1' />{filtercompany.phone}</p>
-                            <p className='flex gap-2'><Users size={14} className='text-[#6041DC] mt-1' />{filtercompany.employees}</p>
-                            <p className='border-2 rounded-2xl p-1 border-green-400 text-green-400 text-center flex gap-2 w-30 mt-2'><CircleCheck />Active</p>
-                        </div>
-
-                        <div className=''>
-                            <button className='flex px-7 py-1 rounded-[5px] gap-1 bg-[#6041DC] text-white font-bold text-sm' onClick={() => console.log("clicked")}>
-                                <Eye />
-                                View Profile
-                            </button>
-                        </div>
-                    </div>
-                ))}
-
-            </div>
-
-            {/* new */}
-
+      {/* Empty states */}
+      {data.trim() === "" ? (
+        <div className="flex flex-col items-center justify-center bg-white rounded
+                       border border-gray-100 py-20 text-center">
+          <div className="w-14 h-14 rounded bg-gray-50 border border-gray-100
+                         flex items-center justify-center mb-4">
+            <Building2 className="w-6 h-6 text-gray-300" />
+          </div>
+          <p className="text-gray-700 font-medium text-sm">No companies yet</p>
+          <p className="text-gray-400 text-xs mt-1">Start typing to search for a company</p>
         </div>
-    )
+      ) : filteredCompany.length === 0 ? (
+        <div className="flex flex-col items-center justify-center bg-white rounded
+                       border border-gray-100 py-20 text-center">
+          <p className="text-gray-600 font-medium text-sm">No companies found</p>
+          <p className="text-gray-400 text-xs mt-1">Try a different search term</p>
+        </div>
+      ) : null}
+
+      {/* Company cards */}
+      <div className="flex flex-col gap-3">
+        {filteredCompany.map((filtercompany) => (
+          <div
+            key={filtercompany.id}
+            className="bg-white border border-gray-100 rounded p-4
+                         flex items-center justify-between gap-4
+                         hover:border-gray-200 hover:shadow-sm transition-all"
+          >
+            {/* Logo + info */}
+            <div className="flex items-center gap-4 min-w-0">
+              <div className="w-14 h-14 shrink-0 rounded border border-gray-100
+                           bg-gray-50 flex items-center justify-center overflow-hidden">
+                {filtercompany.logo ? (
+                  <img
+                    src={filtercompany.logo}
+                    alt={filtercompany.name}
+                    className="w-10 h-10 object-contain"
+                  />
+                ) : (
+                  <Building2 className="w-6 h-6 text-gray-300" />
+                )}
+              </div>
+
+              <div className="min-w-0">
+                <h2 className="text-sm font-semibold text-gray-900 truncate">
+                  {filtercompany.name}
+                </h2>
+                <p className="text-xs text-gray-400 mt-0.5">{filtercompany.industry}</p>
+                <div className="flex items-center gap-3 mt-2">
+                  <span className="flex items-center gap-1 text-xs text-gray-400">
+                    <MapPin size={12} className="text-red-400 fill-current shrink-0" />
+                    {filtercompany.location}
+                  </span>
+                  <span className="flex items-center gap-1 text-xs text-gray-400">
+                    <Landmark size={12} className="text-amber-400 shrink-0" />
+                    {filtercompany.gst}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Meta */}
+            <div className="hidden sm:flex flex-col gap-1.5 shrink-0">
+              <span className="flex items-center gap-1.5 text-xs text-gray-500">
+                <Phone size={12} className="text-blue-500 shrink-0" />
+                {filtercompany.phone}
+              </span>
+              <span className="flex items-center gap-1.5 text-xs text-gray-500">
+                <Users size={12} className="text-violet-500 shrink-0" />
+                {filtercompany.employees} employees
+              </span>
+              <span className="flex items-center gap-1 text-xs font-medium text-emerald-600
+                           bg-emerald-50 border border-emerald-100 rounded-full px-2 py-0.5 w-fit mt-0.5">
+                <CircleCheck size={11} />
+                Active
+              </span>
+            </div>
+
+            {/* CTA */}
+            <button
+              className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded
+                         bg-violet-600 hover:bg-violet-700 active:scale-95
+                         text-white text-xs font-medium transition-all"
+              onClick={() => {
+                console.log(filtercompany.name,"clicked");
+                // router(`/employee-detials/${filtercompany.id}`)
+            }}
+            >
+              <Eye size={14} />
+              View profile
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 };
