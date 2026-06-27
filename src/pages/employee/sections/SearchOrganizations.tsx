@@ -98,12 +98,12 @@ export default function SearchOrganizations() {
 
                         <div className='flex flex-col gap-1'>
                             <p className='flex gap-2'><Phone size={14} className='text-[#155DFC] mt-1' />{filtercompany.phone}</p>
-                            <p className='flex gap-2'><Users size={14} className='text-[#6041DC] mt-1' />{filtercompany.employees}</p>
+                            <p className='flex gap-2'><Users size={14} className='text-[#6041DC] mt-1' />{filtercompany.employees} Employees</p>
                             <p className='border-2 rounded-2xl p-1 border-green-400 text-green-400 text-center flex gap-2 w-30 mt-2'><CircleCheck />Active</p>
                         </div>
 
                         <div className=''>
-                            <button className='flex px-7 py-1 rounded-[5px] gap-1 bg-[#6041DC] text-white font-bold text-sm' onClick={() => console.log("clicked")}>
+                            <button className='flex px-7 py-1 rounded-[5px] gap-1 bg-[#6041DC] text-white font-bold text-sm' onClick={() => router('/searchOrganizations/company')}>
                                 <Eye />
                                 View Profile
                             </button>

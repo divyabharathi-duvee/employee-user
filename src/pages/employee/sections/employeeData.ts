@@ -16,7 +16,7 @@ export const employees = {
     permanent: { city: "Chennai", state: "Tamil Nadu", country: "India", pincode: "600001" }
   },
   education: [
-    { degree: "B.Tech Information Technology", institution: "KSR College Of Engineering", startYear: 2020, endYear: 2024, cgpa: 7.0 }
+    { degree: "B.Tech Information Technology", institution: "KSR College Of Engineering", startYear: "09-07-2020", endYear: "10-05-2024", cgpa: 7.0 }
   ],
   skills: ["React.js", "JavaScript", "Front-End Development", "Next.js", "Node.js", "TypeScript", "MongoDB", "MERN Stack", "Tailwind CSS", "Bootstrap", "Ant Design", "Angular"],
   documents: { aadharProof: "[Aadhaar Redacted]", panProof: "pan_proof.pdf", passportProof: null, uanProof: null },
