@@ -5,7 +5,7 @@ import { employeePortalAPI } from '../../services/employeePortalAPI';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import {
   LayoutDashboard, User, Briefcase, Building2, Trophy,
-  MessageSquare, Lock, LogOut, Menu, ChevronDown, ChevronRight,
+  MessageSquare, Lock, LogOut, Menu,
   Search,FileText 
 } from 'lucide-react';
 

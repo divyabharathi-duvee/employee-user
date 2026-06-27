@@ -43,22 +43,15 @@ const EditProfile = ({
 };
 
     // console.log(employees.fullName);
-
+     console.log(section);
     return (
-        <Modal
-            title={
-                section === "personal"
-                    ? "Edit Personal Information"
-                    : section === "education"
-                        ? "Edit Education"
-                        : section === "experience"
-                            ? "Edit Experience"
-                            : "Edit Profile"
-            }
-            open={open}
-            onCancel={() => setOpen(false)}
-            footer={null}
-        >
+        // 
+                        <Modal
+                    title="Edit Personal Information"
+                    open={open}
+                    onCancel={() => setOpen(false)}
+                    footer={null}
+                    >
             {section === "personal" && (
                 <Form
                     form={form}
@@ -144,14 +137,7 @@ const EditProfile = ({
                 </Form>
             )}
 
-            {section === "education" && (
-                <div>Education Form goes here...</div>
-               
-            )}
-
-            {section === "experience" && (
-                <div>Experience Form goes here...</div>
-            )}
+          
         </Modal>
     );
 };

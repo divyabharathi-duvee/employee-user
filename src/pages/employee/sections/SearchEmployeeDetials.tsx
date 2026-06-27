@@ -138,6 +138,7 @@ export const SearchEmployeeDetails = () => {
   };
 
   const [employeeData, setEmployeeData] = useState(employees);
+  const [educationData, setEducationData] = useState(employees);
 
   return (
     <div className="bg-gray-50 min-h-screen">
@@ -154,7 +155,7 @@ export const SearchEmployeeDetails = () => {
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-lg font-bold text-gray-900">{emp.fullName}</h1>
               <StatusBadge status={currentOrg.status} />
-              <button className="flex ml-120 gap-2"><Pencil size={20} className="mt-1" /></button>
+              {/* <button className="flex ml-120 gap-2"><Pencil size={20} className="mt-1" /></button> */}
             </div>
             <p className="text-sm text-[#0d9488] font-medium mt-0.5">{currentOrg.role}</p>
             {/* <p className="text-xs text-gray-500 mt-0.5">Employee ID: {emp.employeeId}</p> */}
@@ -179,8 +180,11 @@ export const SearchEmployeeDetails = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           <Card icon={User} title={
-            <div className="flex"><span>Personal Information</span>
-              <button onClick={() => handleEdit("personal")} className="flex ml-50"><Pencil size={20} className="mt-1" /></button></div>
+            <div className="flex justify-between items-center min-w-[360px] "><span>Personal Informations</span>
+          
+              <button onClick={() => handleEdit("personal")} className="flex "><Pencil size={20} className="mt-1" /></button>
+          
+              </div>
           }>
             {/* <h1>Personal Information</h1> */}
             <InfoRow icon={UserRound} label="Full Name" value={employeeData.fullName} />
@@ -323,9 +327,9 @@ export const SearchEmployeeDetails = () => {
 
         {/* ── Education ── */}
         <Card icon={GraduationCap} title={
-          <div className="flex"><span>Education Details</span>
+          <div className="flex justify-between items-center min-w-[820px] "><span>Education Details</span>
 
-            <button className="ml-170"><Plus /></button></div>
+            <button className="flex "><Plus /></button></div>
         }>
           {emp.education.map((edu, i) => (
             <div
@@ -365,8 +369,9 @@ export const SearchEmployeeDetails = () => {
 
         {/* ── Skills ── */}
         <Card icon={Zap} title={
-          <div className="flex"><span>Skills</span>
-            <button onClick={() => handleEdit("personal")} className="flex ml-190"><Pencil size={20} className="mt-1" /></button></div>
+          <div className="flex justify-between items-center min-w-[815px]"><span>Skills</span>
+            <button onClick={() => handleEdit("personal")} className="flex gap-4"><Pencil size={20} className="mt-1"/>
+            <Plus size={22} className="mt-1"/></button></div>
         }>
           <div className="flex flex-wrap gap-2">
             {emp.skills.map((skill) => (
@@ -382,8 +387,8 @@ export const SearchEmployeeDetails = () => {
 
         {/* ── Emergency Contact ── */}
         <Card icon={AlertCircle} title={
-          <div className="flex"><span>Emergency Contact</span>
-            <button onClick={() => handleEdit("personal")} className="flex ml-168"><Pencil size={20} className="mt-1" /></button></div>
+          <div className="flex justify-between items-center min-w-[815px]"><span>Emergency Contact</span>
+            <button onClick={() => handleEdit("personal")} className="flex gap-4"><Pencil size={20} className="mt-1" /><Plus size={22} className="mt-1" /></button></div>
         } iconColor="text-red-400">
           <div className="grid grid-cols-3 gap-3">
             <InfoRow icon={User} label="Name" value={emp.emergencyContact.name} />
@@ -394,13 +399,18 @@ export const SearchEmployeeDetails = () => {
         {/* rendering edit form */}
         <div>
           <EditProfile
-            open={open}
+            open={open && section === "personal"}
             setOpen={setOpen}
             section={section}
             employeeData={employeeData}
             setEmployeeData={setEmployeeData}
           />
           <EditEducation
+            open={open && section === "education"}
+            setOpen={setOpen}
+            section={section}
+            educationData={educationData}
+            setEducationData={setEducationData}
           />
         </div>
 
