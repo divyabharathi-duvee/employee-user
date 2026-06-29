@@ -84,17 +84,20 @@ const Card = ({
   iconColor = "text-[#0d9488]",
   children,
   className = "",
+  extra,
 }: {
   icon: React.ElementType;
   title: React.ReactNode;
   iconColor?: string;
   children: React.ReactNode;
   className?: string;
+  extra?: React.ReactNode;
 }) => (
   <div className={`bg-white rounded-lg border border-gray-200 shadow-sm ${className}`}>
     <div className="flex items-center gap-2 px-5 py-3.5 border-b border-gray-100">
       <Icon className={`w-4 h-4 ${iconColor}`} />
       <h3 className="text-sm font-semibold text-gray-800">{title}</h3>
+      {extra && <div className="ml-auto">{extra}</div>}
     </div>
     <div className="px-5 py-4">{children}</div>
   </div>
@@ -174,18 +177,20 @@ export const SearchEmployeeDetails = () => {
       </div>
 
       {/* ── Body ── */}
-      <div className="p-4 md:p-6 space-y-4 max-w-6xl mx-auto">
+      <div className="p-4 md:p-6 space-y-4  mx-auto">
 
         {/* Row 1 — Personal | Identity Docs */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-          <Card icon={User} title={
-            <div className="flex justify-between items-center min-w-[360px] "><span>Personal Informations</span>
-          
-              <button onClick={() => handleEdit("personal")} className="flex "><Pencil size={20} className="mt-1" /></button>
-          
-              </div>
-          }>
+          <Card
+            icon={User}
+            title="Personal Informations"
+            extra={
+              <button onClick={() => handleEdit("personal")}>
+                <Pencil size={20} />
+              </button>
+            }
+          >
             {/* <h1>Personal Information</h1> */}
             <InfoRow icon={UserRound} label="Full Name" value={employeeData.fullName} />
             <InfoRow icon={Calendar} label="Date of Birth" value={`${formatDate(employeeData.dob)}`} />
@@ -370,8 +375,8 @@ export const SearchEmployeeDetails = () => {
         {/* ── Skills ── */}
         <Card icon={Zap} title={
           <div className="flex justify-between items-center min-w-[815px]"><span>Skills</span>
-            <button onClick={() => handleEdit("personal")} className="flex gap-4"><Pencil size={20} className="mt-1"/>
-            <Plus size={22} className="mt-1"/></button></div>
+            <button onClick={() => handleEdit("personal")} className="flex gap-4"><Pencil size={20} className="mt-1" />
+              <Plus size={22} className="mt-1" /></button></div>
         }>
           <div className="flex flex-wrap gap-2">
             {emp.skills.map((skill) => (
