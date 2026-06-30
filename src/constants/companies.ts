@@ -380,4 +380,4 @@ export const companies =[
     "hiring": true,
     "gst":"33AABCA1020V1Z6",
   }
-]
+];

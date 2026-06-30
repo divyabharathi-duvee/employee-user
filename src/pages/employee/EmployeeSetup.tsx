@@ -89,7 +89,7 @@ export const EmployeeSetup = () => {
       );
       setSuccess(true);
       setTimeout(() => {
-        navigate('/employee/login');
+        navigate('/login');
       }, 2000);
     } catch (error: any) {
       const errorMsg = error.response?.data?.message || 'Setup failed. Please try again.';
@@ -261,7 +261,7 @@ export const EmployeeSetup = () => {
           {/* Links */}
           <div className="mt-6 space-y-3 text-center">
             <Link
-              to="/employee/login"
+              to="/login"
               className="block text-sm text-blue-600 hover:text-blue-800 font-medium"
             >
               Already have an account? Login
