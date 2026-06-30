@@ -169,7 +169,6 @@ export const EmployeeDashboard = () => {
 
   return (
     <>
-    
       <EmployeeSidebarLayout
         activeSection={currentSection}
         employeeName={employee.name}

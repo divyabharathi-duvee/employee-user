@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { employees } from "./employeeData";
+import { employees } from "../../../constants/employeeData";
 import {
   AlertCircle, Award, Briefcase, Building2, Calendar,
   Clock, CreditCard, FileText, GraduationCap, Heart,
   History, Mail, MapPin, Phone, Star, Trophy,
-  User, UserCheck, Zap, Pencil, UserRound, Plus
+  User, UserCheck, Zap, Pencil, UserRound, Plus, Trash2,X, 
 } from "lucide-react";
-import EditProfile from "./Components/EditProfile";
-import EditEducation from "./Components/EditEducation";
-
-
+import EditProfile from  "./Components/profile/EditProfile"
+import EditEducation from "./Components/education/EditEducation"
+import AddEducation from  "./Components/education/AddEducation"
+import AddSkills from "./Components/skills/AddSkills";
+import AddContact from "./Components/contact/AddContact";
+import EditContact from "./Components/contact/EditContact";
 
 // ── Static Employee Data ──────────────────────────────────────────────────────
 const employee = employees;
@@ -102,7 +104,6 @@ const Card = ({
     <div className="px-5 py-4">{children}</div>
   </div>
 );
-
 // ── Info row — same label/value style as your screenshot ──────────────────────
 const InfoRow = ({
   icon: Icon,
@@ -125,6 +126,7 @@ const InfoRow = ({
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 export const SearchEmployeeDetails = () => {
+  
 
   const emp = employee;
   const { currentOrg, previousOrgs, achievements } = emp;
@@ -134,15 +136,41 @@ export const SearchEmployeeDetails = () => {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState("");
 
+
   const handleEdit = (type: string) => {
-    console.log("clicked", type)
     setSection(type);
     setOpen(true);
   };
+// delete Education
+  const handleDeleteEducation = (id: string) => {
+  setEmployeeData((prev: any) => ({
+    ...prev,
+    education: prev.education.filter((edu: any) => edu.id !== id),
+  }));
+};
+// delete Contact
+const handleDeleteContact = (id: string) => {
+  setEmployeeData((prev: any) => ({
+    ...prev,
+    emergencyContact: prev.emergencyContact.filter(
+      (contact: any) => contact.id !== id
+    ),
+  }));
+};
+// delete skills
+const handleDeleteSkill = (skillToDelete: string) => {
+  setEmployeeData((prev: any) => ({
+    ...prev,
+    skills: prev.skills.filter(
+      (skill: string) => skill !== skillToDelete
+    ),
+  }));
+};
 
   const [employeeData, setEmployeeData] = useState(employees);
-  const [educationData, setEducationData] = useState(employees);
 
+const [selectedEducation, setSelectedEducation] = useState<any>(null);
+const [selectedContact , setSelectedContact] = useState<any>(null);
   return (
     <div className="bg-gray-50 min-h-screen">
 
@@ -184,13 +212,16 @@ export const SearchEmployeeDetails = () => {
 
           <Card
             icon={User}
-            title="Personal Informations"
+           
+
+            title="Personal Information"
+>
             extra={
               <button onClick={() => handleEdit("personal")}>
                 <Pencil size={20} />
               </button>
             }
-          >
+          
             {/* <h1>Personal Information</h1> */}
             <InfoRow icon={UserRound} label="Full Name" value={employeeData.fullName} />
             <InfoRow icon={Calendar} label="Date of Birth" value={`${formatDate(employeeData.dob)}`} />
@@ -330,13 +361,17 @@ export const SearchEmployeeDetails = () => {
           </Card>
         )}
 
-        {/* ── Education ── */}
-        <Card icon={GraduationCap} title={
-          <div className="flex justify-between items-center min-w-[820px] "><span>Education Details</span>
-
-            <button className="flex "><Plus /></button></div>
-        }>
-          {emp.education.map((edu, i) => (
+        {/* Education */}
+         <Card
+            icon={GraduationCap}
+            title="Education Details"
+            extra={
+              <button onClick={() => handleEdit("addEducation")}>
+                <Plus size={20} />
+              </button>
+            }
+          >
+          {employeeData.education.map((edu, i) => (
             <div
               key={i}
               className="border border-gray-100 rounded-lg p-3 bg-gray-50/50"
@@ -350,13 +385,23 @@ export const SearchEmployeeDetails = () => {
                     {edu.institution}
                   </p>
                 </div>
-
+                <div className="flex gap-4">
                 <button
-                  onClick={() => handleEdit("education")}
-                  className="p-1 rounded-full hover:bg-gray-200 transition"
-                >
+                    onClick={() => {
+                      setSelectedEducation(edu);
+                      handleEdit("education");
+  }}
+>
                   <Pencil size={18} />
+                 
                 </button>
+                
+              
+                    <button onClick={() => handleDeleteEducation(edu.id)}>
+            <Trash2 size={18} className="text-red-500 hover:text-red-700" />
+          </button>
+
+                </div>
               </div>
 
               <div className="flex items-center gap-2 mt-2 text-xs text-gray-500">
@@ -372,8 +417,9 @@ export const SearchEmployeeDetails = () => {
           ))}
         </Card>
 
+
         {/* ── Skills ── */}
-        <Card icon={Zap} title={
+        {/* <Card icon={Zap} title={
           <div className="flex justify-between items-center min-w-[815px]"><span>Skills</span>
             <button onClick={() => handleEdit("personal")} className="flex gap-4"><Pencil size={20} className="mt-1" />
               <Plus size={22} className="mt-1" /></button></div>
@@ -388,20 +434,84 @@ export const SearchEmployeeDetails = () => {
               </span>
             ))}
           </div>
-        </Card>
+        </Card> */}
+
+{/* skills */}
+       
+
+<Card
+  icon={Zap}
+  title="Skills"
+  extra={
+    <button onClick={() => handleEdit("addSkills")}>
+      <Plus size={20} />
+    </button>
+  }
+>
+  <div className="flex flex-wrap gap-2">
+    {employeeData.skills.map((skill: string) => (
+      <span
+        key={skill}
+        className="flex items-center gap-2 px-3 py-1 bg-[#e6f4f1] text-[#0d9488] text-xs font-semibold rounded-full border border-[#99d6ce]"
+      >
+        <span>{skill}</span>
+
+        <button
+          onClick={() => handleDeleteSkill(skill)}
+          className="hover:text-red-600 transition-colors"
+        >
+          <X size={14}  />
+        </button>
+      </span>
+    ))}
+  </div>
+</Card>
+
 
         {/* ── Emergency Contact ── */}
-        <Card icon={AlertCircle} title={
-          <div className="flex justify-between items-center min-w-[815px]"><span>Emergency Contact</span>
-            <button onClick={() => handleEdit("personal")} className="flex gap-4"><Pencil size={20} className="mt-1" /><Plus size={22} className="mt-1" /></button></div>
-        } iconColor="text-red-400">
-          <div className="grid grid-cols-3 gap-3">
-            <InfoRow icon={User} label="Name" value={emp.emergencyContact.name} />
-            <InfoRow icon={Heart} label="Relation" value={emp.emergencyContact.relation} />
-            <InfoRow icon={Phone} label="Phone" value={emp.emergencyContact.phone} />
-          </div>
-        </Card>
+  <Card
+  icon={AlertCircle}
+  title="Emergency Contact"
+  extra={
+    <button onClick={() => handleEdit("addContact")}>
+      <Plus size={22} />
+    </button>
+  }
+>
+  {employeeData.emergencyContact.map((contact: any) => (
+    <div
+      key={contact.id}
+      className="border border-gray-100 rounded-lg p-3 bg-gray-50/50"
+    >
+      <div className="flex justify-between items-start">
+        <div className="flex gap-20 justify-around">
+          <InfoRow icon={User} label="Name" value={contact.name} />
+          <InfoRow icon={Heart} label="Relation" value={contact.relation} />
+          <InfoRow icon={Phone} label="Phone" value={contact.phone} />
+        </div>
+
+        <div className="flex gap-3">
+           <button
+                    onClick={() => {
+                      setSelectedContact(contact);
+                      handleEdit("editContact");
+  }}
+>
+                  <Pencil size={18} />
+                 
+                </button>
+
+          <button onClick={() => handleDeleteContact(contact.id)}>
+           <Trash2 size={18} className="text-red-500" />
+          </button> 
+        </div>
+      </div>
+    </div>
+  ))}
+</Card>
+
         {/* rendering edit form */}
+
         <div>
           <EditProfile
             open={open && section === "personal"}
@@ -414,14 +524,45 @@ export const SearchEmployeeDetails = () => {
             open={open && section === "education"}
             setOpen={setOpen}
             section={section}
-            educationData={educationData}
-            setEducationData={setEducationData}
+            employeeData={employeeData}
+            setEmployeeData={setEmployeeData}
+            selectedEducation={selectedEducation}
+          />
+          <AddEducation
+            open={open && section === "addEducation"}
+            setOpen={setOpen}
+            section={section}
+            employeeData={employeeData}
+            setEmployeeData={setEmployeeData}
           />
         </div>
-
+        <AddSkills
+        open={open && section === "addSkills"}
+            setOpen={setOpen}
+            section={section}
+            employeeData={employeeData}
+            setEmployeeData={setEmployeeData}/>
+          <AddContact
+          open={open && section === "addContact"}
+          setOpen={setOpen}
+          section={section}
+          employeeData={employeeData}
+          setEmployeeData={setEmployeeData}
+          />
+          <EditContact
+          open={open && section === "editContact"}
+          setOpen={setOpen}
+          section={section}
+          employeeData={employeeData}
+          setEmployeeData={setEmployeeData}
+          selectedContact={selectedContact}
+          />
       </div>
     </div>
   );
 };
-
 export default SearchEmployeeDetails;
+
+      
+
+        

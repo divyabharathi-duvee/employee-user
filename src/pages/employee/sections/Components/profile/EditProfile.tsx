@@ -42,15 +42,22 @@ const EditProfile = ({
     setOpen(false);
 };
 
-    // console.log(employees.fullName);
+
      console.log(section);
     return (
-        // 
+        
                         <Modal
                     title="Edit Personal Information"
                     open={open}
                     onCancel={() => setOpen(false)}
                     footer={null}
+                    centered
+                    styles={{
+                        body: {
+                        maxHeight: "80vh",
+                        overflowY: "auto",
+                        },
+                    }}
                     >
             {section === "personal" && (
                 <Form
@@ -136,10 +143,7 @@ const EditProfile = ({
                     </div>
                 </Form>
             )}
-
-          
         </Modal>
     );
 };
-
 export default EditProfile;

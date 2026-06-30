@@ -67,9 +67,9 @@ export const EmployeeLogin = () => {
       setGeneralError(errorMsg);
       
       // Check if portal needs setup
-      if (error.response?.data?.needsSetup) {
+      if (error.response?.data?.needsSetup){
         setTimeout(() => {
-          navigate('/employee/setup');
+          navigate('/setup');
         }, 2000);
       }
     } finally {

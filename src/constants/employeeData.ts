@@ -1,4 +1,5 @@
 export const employees = {
+  keys:true,
   employeeId: "EMP002",
   fullName: "Manikandan . S",
   employeeImage: "/employees/manikandan.jpg",
@@ -16,9 +17,10 @@ export const employees = {
     permanent: { city: "Chennai", state: "Tamil Nadu", country: "India", pincode: "600001" }
   },
   education: [
-    { degree: "B.Tech Information Technology", institution: "KSR College Of Engineering", startYear: "09-07-2020", endYear: "10-05-2024", cgpa: 7.0 }
+    { id:"edg001",degree: "B.Tech Information Technology", institution: "KSR College Of Engineering", startYear: "09-07-2020", endYear: "10-05-2024", cgpa: 7.0 }
   ],
   skills: ["React.js", "JavaScript", "Front-End Development", "Next.js", "Node.js", "TypeScript", "MongoDB", "MERN Stack", "Tailwind CSS", "Bootstrap", "Ant Design", "Angular"],
+
   documents: { aadharProof: "[Aadhaar Redacted]", panProof: "pan_proof.pdf", passportProof: null, uanProof: null },
   currentOrg: {
     companyName: "Duvee Technologies Private Limited",
@@ -95,7 +97,15 @@ export const employees = {
     rating: 4.8
   }
 ],
-  emergencyContact: { name: "Unknown", relation: "Family", phone: "+91 XXXXX XXXXX" },
+emergencyContact: [
+  {
+    id: "ec1",
+    name: "Unknown",
+    relation: "Family",
+    phone: "+91 9876543210",
+  },
+],
+  
   employmentType: "Full Time",
   workMode: "On-site",
   noticePeriod: "30 Days",

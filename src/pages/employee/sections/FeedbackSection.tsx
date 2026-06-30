@@ -39,7 +39,7 @@ export const FeedbackSection = () => {
   const currentUser: string = employeeUser.name || 'Employee';
   const companyKey: string = employeeUser.companyId || 'default';
 
-  const [activeTab, setActiveTab] = useState<'reviews' | 'comments'>('reviews');
+  const [activeTab, setActiveTab] = useState<'reviews' | 'chatbox'>('reviews');
 
   // Reviews state
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -146,9 +146,9 @@ export const FeedbackSection = () => {
           className={`flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'reviews' ? 'bg-white text-gray-900 shadow' : 'text-gray-500 hover:text-gray-700'}`}>
           <Star className="w-4 h-4" /> Reviews
         </button>
-        <button onClick={() => setActiveTab('comments')}
-          className={`flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'comments' ? 'bg-white text-gray-900 shadow' : 'text-gray-500 hover:text-gray-700'}`}>
-          <MessageSquare className="w-4 h-4" /> Comments
+        <button onClick={() => setActiveTab('chatbox')}
+          className={`flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'chatbox' ? 'bg-white text-gray-900 shadow' : 'text-gray-500 hover:text-gray-700'}`}>
+          <MessageSquare className="w-4 h-4" /> ChatBox
         </button>
       </div>
 
@@ -250,8 +250,8 @@ export const FeedbackSection = () => {
         </div>
       )}
 
-      {/* ── COMMENTS TAB ── */}
-      {activeTab === 'comments' && (
+      {/* ── CHATBOX TAB ── */}
+      {activeTab === 'chatbox' && (
         <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden flex h-[520px]">
           {/* Sidebar */}
           <div className="w-52 bg-gray-50 border-r border-gray-200 flex flex-col flex-shrink-0">
