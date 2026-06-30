@@ -195,7 +195,7 @@ export const DocumentsSection = () => {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-          <FolderOpen className="w-7 h-7 text-blue-600" /> Employee Documents
+          <FolderOpen className="w-7 h-7 text-blue-600" /> Employee Documents - Mani
         </h1>
         <p className="text-gray-500 text-sm mt-1">
           Manage your banking details, educational certificates, and custom documents
