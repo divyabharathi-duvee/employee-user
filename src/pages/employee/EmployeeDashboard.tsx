@@ -8,12 +8,14 @@ import { BasicProfile } from './sections/BasicProfile';
 import { Organizations } from './sections/Organizations';
 import { Achievements } from './sections/Achievements';
 import { FeedbackSection } from './sections/FeedbackSection';
+import ChatBox from './sections/ChatBox';
 import { AlertTriangle } from 'lucide-react';
 import { Card } from '../../components/Card';
 import { Button } from '../../components/Button';
 import type { Employee } from '../../types';
 import SearchOrganizations from '../../pages/employee/sections/SearchOrganizations';
 import { DocumentsSection } from './sections/DocumentsSection';
+
 
 export const EmployeeDashboard = () => {
   const navigate = useNavigate();
@@ -33,6 +35,7 @@ export const EmployeeDashboard = () => {
     'searchOrganizations',
     'achievements',
     'feedback',
+    'chatbox',
     'documents',
   ];
 
@@ -135,6 +138,7 @@ export const EmployeeDashboard = () => {
       'achievements': <Achievements />,
       'searchOrganizations': <SearchOrganizations/>,
       'feedback': <FeedbackSection />,
+      'chatbox': <ChatBox />,
       'documents':<DocumentsSection/>
     };
 

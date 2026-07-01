@@ -6,7 +6,7 @@ import { LanguageSwitcher } from '../LanguageSwitcher';
 import {
   LayoutDashboard, User, Briefcase, Building2, Trophy,
   MessageSquare, Lock, LogOut, Menu,
-  Search,FileText 
+  Search,FileText ,MessageCircleMore 
 } from 'lucide-react';
 
 export type EmployeeSection =
@@ -16,6 +16,7 @@ export type EmployeeSection =
   | 'searchOrganizations'
   | 'achievements'
   | 'feedback'
+  | 'chatbox'
   | 'documents';
 
 interface NavItem {
@@ -48,6 +49,7 @@ export const EmployeeSidebarLayout = ({
     { id: 'searchOrganizations', label: t('employeePortal.searchCompany'), icon: Search},
     { id: 'achievements', label: t('employeePortal.achievements'), icon: Trophy },
     { id: 'feedback', label: t('employeePortal.feedback'), icon: MessageSquare },
+    { id: 'chatbox', label: t('employeePortal.chatBox'), icon: MessageCircleMore },
     { id: 'documents', label: t('employeePortal.documents'), icon: FileText  }
   ];
 
