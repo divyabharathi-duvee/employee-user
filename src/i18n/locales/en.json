@@ -137,6 +137,7 @@
     "documents" : "My Documents",
     "peerReview": "Peer / Manager Review",
     "changePassword": "Change Password",
+    "chatBox": "ChatBox",
     "logout": "Logout",
     "welcomeBack": "Welcome back",
     "loadingDashboard": "Loading your dashboard...",

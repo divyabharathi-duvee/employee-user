@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { User, Phone, Mail, MapPin, Heart, GraduationCap, Languages, CreditCard, Calendar, Pencil, X, Check, Plus } from 'lucide-react';
 import { Card } from '../../../components/Card';
 import type { Employee } from '../../../types';
-import SearchEmployeeDetails from './SearchEmployeeDetials';
+import ProfilePage from "../sections/ProfilePage";
 
 interface Props { employee: Employee; 
  onUpdateEmployee?: (fields: Partial<Employee>) => void; }
@@ -239,6 +239,6 @@ export const BasicProfile = ({ employee, onUpdateEmployee }: Props) => {
     //   </div>
     // </div>
 
-    <SearchEmployeeDetails/>
+    <ProfilePage/>
   );
 };
