@@ -66,7 +66,7 @@ const OrganizationsWrapper = () => {
 const ViewCompanyDetailsWrapper = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const selectedCompany = companies.find(c => c.id === id);
+  const selectedCompany = companies.find((c: any) => String(c.id) === id);
 
   if (!selectedCompany) {
     return <Navigate to="/search-company" replace />;
