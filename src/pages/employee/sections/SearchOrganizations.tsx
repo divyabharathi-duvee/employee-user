@@ -103,7 +103,7 @@ export default function SearchOrganizations() {
                         </div>
 
                         <div className=''>
-                            <button className='flex px-7 py-1 rounded-[5px] gap-1 bg-[#6041DC] text-white font-bold text-sm' onClick={() => router('/searchOrganizations/company')}>
+                            <button className='flex px-7 py-1 rounded-[5px] gap-1 bg-[#6041DC] text-white font-bold text-sm' onClick={() => router(`/view-comp/${filtercompany.id}`)}>
                                 <Eye />
                                 View Profile
                             </button>
@@ -113,8 +113,6 @@ export default function SearchOrganizations() {
 
             </div>
 
-            {/* new */}
-
         </div>
-    )
-};
+    );
+}

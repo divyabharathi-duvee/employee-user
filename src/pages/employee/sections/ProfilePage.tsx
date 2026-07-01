@@ -123,10 +123,8 @@ const InfoRow = ({
   </div>
 );
 
-
 // ── Main ──────────────────────────────────────────────────────────────────────
-export const SearchEmployeeDetails = () => {
-
+export const ProfilePage = () => {
 
   const emp = employee;
   const { currentOrg, previousOrgs, achievements } = emp;
@@ -212,8 +210,6 @@ export const SearchEmployeeDetails = () => {
 
           <Card
             icon={User}
-
-
             title="Personal Information"
             extra={
               <button onClick={() => handleEdit("personal")}>
@@ -221,8 +217,6 @@ export const SearchEmployeeDetails = () => {
               </button>
             }
           >
-            
-
             {/* <h1>Personal Information</h1> */}
             <InfoRow icon={UserRound} label="Full Name" value={employeeData.fullName} />
             <InfoRow icon={Calendar} label="Date of Birth" value={`${formatDate(employeeData.dob)}`} />
@@ -259,7 +253,8 @@ export const SearchEmployeeDetails = () => {
         </div>
 
         {/* Row 2 — Last / Current Employment */}
-        <Card icon={Briefcase} title={currentOrg.status === "active" ? "Current Employment" : "Last Employment"}>
+        <Card icon={Briefcase} 
+        title={currentOrg.status === "active" ? "Current Employment" : "Last Employment"} >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <InfoRow icon={Building2} label="Company" value={currentOrg.companyName} />
             <InfoRow icon={Briefcase} label="Designation" value={currentOrg.role} />
@@ -270,9 +265,6 @@ export const SearchEmployeeDetails = () => {
             <InfoRow icon={Briefcase} label="Work Mode" value={emp.workMode} />
             <InfoRow icon={Clock} label="Notice Period" value={emp.noticePeriod} />
           </div>
-          {/* <div className="mt-3 pt-3 border-t border-gray-50">
-            <StarRating rating={currentOrg.rating} />
-          </div> */}
         </Card>
 
         {/* ── Experience Timeline ── */}
@@ -562,7 +554,7 @@ export const SearchEmployeeDetails = () => {
     </div>
   );
 };
-export default SearchEmployeeDetails;
+export default ProfilePage;
 
 
 
