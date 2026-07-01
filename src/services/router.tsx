@@ -5,7 +5,6 @@ import { EmployeeChangePassword } from '../pages/employee/EmployeeChangePassword
 import ErrorPage from '../components/ErrorPage';
 import { createBrowserRouter } from 'react-router-dom';
 import Company from "../pages/employee/sections/Company";
-import ViewCompanyDetails from "../pages/employee/sections/Viewcompanydetails";
 
 
 export   const router = createBrowserRouter([
