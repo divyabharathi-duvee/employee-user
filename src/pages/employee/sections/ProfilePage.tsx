@@ -4,8 +4,9 @@ import {
   AlertCircle, Award, Briefcase, Building2, Calendar,
   Clock, CreditCard, FileText, GraduationCap, Heart,
   History, Mail, MapPin, Phone, Star, Trophy,
-  User, UserCheck, Zap, Pencil, UserRound, Plus, Trash2, X,
+  User, UserCheck, Zap, Pencil, UserRound, Plus, Trash2, X, Download,
 } from "lucide-react";
+import { openResumePDF } from "../../../utils/resumeGenerator";
 import EditProfile from "./Components/profile/EditProfile"
 import EditEducation from "./Components/education/EditEducation"
 import AddEducation from "./Components/education/AddEducation"
@@ -181,12 +182,23 @@ export const SearchEmployeeDetails = () => {
           <div className="w-14 h-14 rounded-full bg-gray-300 border-2 border-white shadow flex items-center justify-center flex-shrink-0">
             <User className="w-8 h-8 text-gray-500" />
           </div>
-
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-lg font-bold text-gray-900">{emp.fullName}</h1>
-              <StatusBadge status={currentOrg.status} />
-              {/* <button className="flex ml-120 gap-2"><Pencil size={20} className="mt-1" /></button> */}
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-lg font-bold text-gray-900">{emp.fullName}</h1>
+                <StatusBadge status={currentOrg.status} />
+              </div>
+              {/* Download PDF button */}
+              <button
+                onClick={openResumePDF}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl shrink-0
+                           bg-[#0d9488] hover:bg-[#0f766e] active:scale-95
+                           text-white text-xs font-semibold
+                           shadow-sm shadow-teal-200 transition-all"
+              >
+                <Download size={13} />
+                Download PDF
+              </button>
             </div>
             <p className="text-sm text-[#0d9488] font-medium mt-0.5">{currentOrg.role}</p>
             {/* <p className="text-xs text-gray-500 mt-0.5">Employee ID: {emp.employeeId}</p> */}
