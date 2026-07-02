@@ -22,24 +22,96 @@ export const employees = {
   skills: ["React.js", "JavaScript", "Front-End Development", "Next.js", "Node.js", "TypeScript", "MongoDB", "MERN Stack", "Tailwind CSS", "Bootstrap", "Ant Design", "Angular"],
 
   documents: { aadharProof: "[Aadhaar Redacted]", panProof: "pan_proof.pdf", passportProof: null, uanProof: null },
-  currentOrg: {
-    companyName: "Duvee Technologies Private Limited",
-    joinDate: "2026-06-01",
-    exitDate: null,
-    role: "Software Engineer – MERN Stack",
-    department: "Engineering",
-    manager: "Sathish",
-    status: "active",
-
-  },
-  previousOrgs: [
-    { companyName: "Freelance", joinDate: "2025-11-01", exitDate: "2026-05-31", role: "Freelance MERN Stack Developer", status: "resigned", rating: 4.5, reasonForLeaving: "Transitioned to full-time role" },
-    { companyName: "CodeRays (Junior MERN Stack Developer)", joinDate: "2025-07-01", exitDate: "2025-11-01", role: "Junior MERN Stack Developer", status: "resigned", rating: 4.4, reasonForLeaving: "Career Growth" },
-    { companyName: "CodeRays (Internship)", joinDate: "2025-05-01", exitDate: "2025-06-31", role: "Junior Software Engineer Intern", status: "completed", rating: 4.5, reasonForLeaving: "Internship completion" },
-    { companyName: "GramoSoft", joinDate: "2025-03-01", exitDate: "2025-05-31", role: "React & Next.js Developer Trainee", status: "completed", rating: 4.6, reasonForLeaving: "Internship completion" },
-    { companyName: "Besant Technologies (junior Frontend Developer)", joinDate: "2024-08-01", exitDate: "2025-01-31", role: "Junior Frontend Developer", status: "resigned", rating: 4.3, reasonForLeaving: "Contract End" },
-    { companyName: "Besant Technologies (Web Designer Intern)", joinDate: "2024-07-01", exitDate: "2024-08-31", role: "Web Designer Intern", status: "terminated", rating: 4.2, reasonForLeaving: "Internship completion" }
+  
+  organizations: [
+    {
+      companyId: "64f3b2c1e4b0a123456789ab",
+      userExperienceId: "65a12345f4b0c789101112cd",
+      workStatus: "active",
+      companyName: "Duvee Technologies Private Limited",
+      joinDate: "2026-06-01",
+      exitDate: null,
+      role: "Software Engineer – MERN Stack",
+      department: "Engineering",
+      manager: "Sathish",
+      status: "active",
+      rating: null,
+      reasonForLeaving: null
+    },
+    { 
+      companyId: "64f3b2c1e4b0a123456789ac",
+      userExperienceId: "65a12345f4b0c789101112ce",
+      workStatus: "inactive",
+      companyName: "Freelance", 
+      joinDate: "2025-11-01", 
+      exitDate: "2026-05-31", 
+      role: "Freelance MERN Stack Developer", 
+      status: "resigned", 
+      rating: 4.5, 
+      reasonForLeaving: "Transitioned to full-time role" 
+    },
+    {   
+      companyId: "64f3b2c1e4b0a123456789ad",
+      userExperienceId: "65a12345f4b0c789101112cf",
+      workStatus: "inactive",
+      companyName: "CodeRays (Junior MERN Stack Developer)", 
+      joinDate: "2025-07-01", 
+      exitDate: "2025-11-01", 
+      role: "Junior MERN Stack Developer", 
+      status: "resigned", 
+      rating: 4.4, 
+      reasonForLeaving: "Career Growth" 
+    },
+    {   
+      companyId: "64f3b2c1e4b0a123456789ae",
+      userExperienceId: "65a12345f4b0c789101112d0",
+      workStatus: "inactive",
+      companyName: "CodeRays (Internship)", 
+      joinDate: "2025-05-01", 
+      exitDate: "2025-06-31", 
+      role: "Junior Software Engineer Intern", 
+      status: "resigned", 
+      rating: 4.5, 
+      reasonForLeaving: "Internship completion" 
+    },
+    {   
+      companyId: "64f3b2c1e4b0a123456789af",
+      userExperienceId: "65a12345f4b0c789101112d1",
+      workStatus: "inactive",
+      companyName: "GramoSoft", 
+      joinDate: "2025-03-01", 
+      exitDate: "2025-05-31", 
+      role: "React & Next.js Developer Trainee", 
+      status: "resigned", 
+      rating: 4.6, 
+      reasonForLeaving: "Internship completion" 
+    },
+    {   
+      companyId: "64f3b2c1e4b0a123456789b0",
+      userExperienceId: "65a12345f4b0c789101112d2",
+      workStatus: "inactive",
+      companyName: "Besant Technologies (junior Frontend Developer)", 
+      joinDate: "2024-08-01", 
+      exitDate: "2025-01-31", 
+      role: "Junior Frontend Developer", 
+      status: "resigned", 
+      rating: 4.3, 
+      reasonForLeaving: "Contract End" 
+    },
+    {   
+      companyId: "64f3b2c1e4b0a123456789b1",
+      userExperienceId: "65a12345f4b0c789101112d3",
+      workStatus: "inactive",
+      companyName: "Besant Technologies (Web Designer Intern)", 
+      joinDate: "2024-07-01", 
+      exitDate: "2024-08-31", 
+      role: "Web Designer Intern", 
+      status: "active", 
+      rating: 4.2, 
+      reasonForLeaving: "Internship completion" 
+    }
   ],
+
   achievements: [
     {
       cat_color: "bg-amber-200",
