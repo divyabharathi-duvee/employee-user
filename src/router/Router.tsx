@@ -16,6 +16,7 @@ import type { Employee } from '../types';
 import ViewCompanyDetails from '../pages/employee/sections/Viewcompanydetails';
 import { companies } from '../constants/companies';
 import { useParams } from 'react-router-dom';
+import ProfilePage from '../pages/employee/sections/ProfilePage';
 
 const OverviewWrapper = () => {
   const { employee, handleAcknowledge, setShowDisputeModal, handleDownloadCertificate } = useOutletContext<{
@@ -98,6 +99,10 @@ export function Router() {
         </ProtectedRoute>
       ),
     },
+    // {
+    //   path:'/profile',
+    //   element:<ProfilePage/>
+    // },
     // {
     //   path: '/searchOrganizations/company',
     //   element: (
