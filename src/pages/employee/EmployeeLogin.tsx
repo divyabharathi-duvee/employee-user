@@ -147,7 +147,7 @@ export const EmployeeLogin = () => {
             {/* Links */}
             <div className="mt-6 space-y-3 text-center">
               <Link
-                to="/employee/setup"
+                to="/setup"
                 className="block text-sm text-blue-600 hover:text-blue-800 font-medium"
               >
                 First time user? Activate your portal

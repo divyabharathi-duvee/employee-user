@@ -180,7 +180,7 @@ export default function SearchOrganizations() {
                            bg-violet-600 hover:bg-violet-700 active:scale-95
                            text-white text-xs font-semibold transition-all
                            shadow-sm shadow-violet-200 group-hover:shadow-violet-300"
-                onClick={() => router(`/employee-detials/${company.id}`)}
+                onClick={() => router(`/view-comp/${company.id}`)}
               >
                 <Eye size={13} />
                 View Profile

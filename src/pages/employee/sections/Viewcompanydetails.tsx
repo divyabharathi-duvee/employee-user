@@ -1,5 +1,4 @@
 import {
-  Building2,
   MapPin,
   Phone,
   Mail,
@@ -87,7 +86,7 @@ function InfoRow({
   href?: string;
 }) {
   return (
-    <div className="flex items-center gap-3 py-2 border-b border-gray-100 last:border-0 text-sm">
+    <div className="flex items-center gap-3 py-2 border-b  border-gray-100 last:border-0 text-sm">
       <Icon size={14} className="text-gray-400 shrink-0" />
       <span className="text-gray-400 w-24 shrink-0">{label}</span>
       {href ? (
@@ -127,7 +126,7 @@ export default function ViewCompanyDetails({
   const hr = company.hr ?? defaultHR;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 max-w-2xl mx-auto">
+    <div className="min-h-screen bg-gray-50 p-6 w-full ">
 
       {/* Back button */}
       {onBack && (
@@ -286,4 +285,4 @@ export default function ViewCompanyDetails({
       </div>
     </div>
   );
-}
+};

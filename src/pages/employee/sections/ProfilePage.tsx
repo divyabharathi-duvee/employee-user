@@ -4,9 +4,8 @@ import {
   AlertCircle, Award, Briefcase, Building2, Calendar,
   Clock, CreditCard, FileText, GraduationCap, Heart,
   History, Mail, MapPin, Phone, Star, Trophy,
-  User, UserCheck, Zap, Pencil, UserRound, Plus, Trash2, X, Download,
+  User, UserCheck, Zap, Pencil, UserRound, Plus, Trash2, X,
 } from "lucide-react";
-import { openResumePDF } from "../../../utils/resumeGenerator";
 import EditProfile from "./Components/profile/EditProfile"
 import EditEducation from "./Components/education/EditEducation"
 import AddEducation from "./Components/education/AddEducation"
@@ -16,8 +15,20 @@ import EditContact from "./Components/contact/EditContact";
 
 // ── Static Employee Data ──────────────────────────────────────────────────────
 const employee = employees;
+const currentOrg = employee.organizations.find(
+  (org) => org.status === "active"
+);
 
-const bg_color = employee.currentOrg.status === "active" ? "bg-blue-100" : "bg-red-400"
+const bg_color =
+  currentOrg?.status === "active"
+    ? "bg-green-300"
+    : currentOrg?.status === "resigned"
+    ? "bg-blue-300"
+    : currentOrg?.status === "terminated"
+    ? "bg-red-300"
+    : currentOrg?.status === "professional_transition"
+    ? "bg-amber-300"
+    : "bg-gray-300";
 
 // ── Utilities ─────────────────────────────────────────────────────────────────
 const formatDate = (ds: string) =>
@@ -36,7 +47,7 @@ const calculateTenure = (start: string, end?: string | null) => {
 };
 
 const totalExp = () => {
-  const allOrgs = [employee.currentOrg, ...employee.previousOrgs];
+  const allOrgs = [employee.organizations];
   let total = 0;
   allOrgs.forEach((o) => {
     const s = new Date((o as any).joinDate);
@@ -55,7 +66,7 @@ const statusConfig: Record<string, { label: string; cls: string }> = {
   resigned: { label: "Resigned", cls: "bg-blue-50 text-blue-600" },
   terminated: { label: "Terminated", cls: "bg-red-50 text-red-600" },
   absconded: { label: "Absconded", cls: "bg-orange-50 text-orange-600" },
-  contract_completed: { label: "Contract Completed", cls: "bg-purple-50 text-purple-600" },
+  professional_transition: { label: "Professional Transition", cls: "bg-purple-50 text-purple-600" },
 };
 
 // ── Tiny reusables ────────────────────────────────────────────────────────────
@@ -124,13 +135,11 @@ const InfoRow = ({
   </div>
 );
 
-
 // ── Main ──────────────────────────────────────────────────────────────────────
-export const SearchEmployeeDetails = () => {
-
+export const ProfilePage = () => {
 
   const emp = employee;
-  const { currentOrg, previousOrgs, achievements } = emp;
+  const { organizations, achievements } = emp;
   const [showAllExp, setShowAllExp] = useState(false);
 
 
@@ -172,6 +181,18 @@ export const SearchEmployeeDetails = () => {
 
   const [selectedEducation, setSelectedEducation] = useState<any>(null);
   const [selectedContact, setSelectedContact] = useState<any>(null);
+
+  const workHistory = organizations.filter(
+  (org) => org.workStatus !== "active"
+);
+
+const currentOrganization = organizations.find(
+  (org) => org.workStatus === "active"
+);
+
+// const previousOrganizations = organizations.filter(
+//   (org) => org.workStatus === "inactive"
+// );
   return (
     <div className="bg-gray-50 min-h-screen">
 
@@ -182,29 +203,18 @@ export const SearchEmployeeDetails = () => {
           <div className="w-14 h-14 rounded-full bg-gray-300 border-2 border-white shadow flex items-center justify-center flex-shrink-0">
             <User className="w-8 h-8 text-gray-500" />
           </div>
+
           <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-lg font-bold text-gray-900">{emp.fullName}</h1>
-                <StatusBadge status={currentOrg.status} />
-              </div>
-              {/* Download PDF button */}
-              <button
-                onClick={openResumePDF}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl shrink-0
-                           bg-[#0d9488] hover:bg-[#0f766e] active:scale-95
-                           text-white text-xs font-semibold
-                           shadow-sm shadow-teal-200 transition-all"
-              >
-                <Download size={13} />
-                Download PDF
-              </button>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-lg font-bold text-gray-900">{emp.fullName}</h1>
+              <StatusBadge status={organizations[0]?.status} />
+              {/* <button className="flex ml-120 gap-2"><Pencil size={20} className="mt-1" /></button> */}
             </div>
-            <p className="text-sm text-[#0d9488] font-medium mt-0.5">{currentOrg.role}</p>
+            <p className="text-sm text-[#0d9488] font-medium mt-0.5">{organizations[0]?.role}</p>
             {/* <p className="text-xs text-gray-500 mt-0.5">Employee ID: {emp.employeeId}</p> */}
             <div className="flex items-center gap-1 mt-1.5 text-xs text-gray-500">
               <Clock className="w-3 h-3" />
-              <span>Tenure at current: {calculateTenure(currentOrg.joinDate, currentOrg.exitDate)}</span>
+              <span>Tenure at current: {calculateTenure(organizations[0]?.joinDate, organizations[0]?.exitDate)}</span>
               <span className="mx-1.5 text-gray-300">·</span>
               <Briefcase className="w-3 h-3" />
               <span>Total experience: {totalExp()}</span>
@@ -224,8 +234,6 @@ export const SearchEmployeeDetails = () => {
 
           <Card
             icon={User}
-
-
             title="Personal Information"
             extra={
               <button onClick={() => handleEdit("personal")}>
@@ -233,8 +241,6 @@ export const SearchEmployeeDetails = () => {
               </button>
             }
           >
-            
-
             {/* <h1>Personal Information</h1> */}
             <InfoRow icon={UserRound} label="Full Name" value={employeeData.fullName} />
             <InfoRow icon={Calendar} label="Date of Birth" value={`${formatDate(employeeData.dob)}`} />
@@ -271,79 +277,97 @@ export const SearchEmployeeDetails = () => {
         </div>
 
         {/* Row 2 — Last / Current Employment */}
-        <Card icon={Briefcase} title={currentOrg.status === "active" ? "Current Employment" : "Last Employment"}>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <InfoRow icon={Building2} label="Company" value={currentOrg.companyName} />
-            <InfoRow icon={Briefcase} label="Designation" value={currentOrg.role} />
-            <InfoRow icon={Calendar} label="Joining Date" value={formatDate(currentOrg.joinDate)} />
-            {currentOrg.exitDate && <InfoRow icon={Calendar} label="Exit Date" value={formatDate(currentOrg.exitDate)} />}
-            <InfoRow icon={User} label="Manager" value={currentOrg.manager} />
-            <InfoRow icon={Briefcase} label="Department" value={currentOrg.department} />
-            <InfoRow icon={Briefcase} label="Work Mode" value={emp.workMode} />
-            <InfoRow icon={Clock} label="Notice Period" value={emp.noticePeriod} />
-          </div>
-          {/* <div className="mt-3 pt-3 border-t border-gray-50">
-            <StarRating rating={currentOrg.rating} />
-          </div> */}
-        </Card>
+     <Card
+  icon={Briefcase}
+  title="Current Employment"
+>
+  {currentOrganization ? (
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <InfoRow icon={Building2} label="Company" value={currentOrganization.companyName} />
+      <InfoRow icon={Briefcase} label="Designation" value={currentOrganization.role} />
+      <InfoRow icon={Calendar} label="Joining Date" value={formatDate(currentOrganization.joinDate)} />
+      {currentOrganization.exitDate && (
+        <InfoRow
+          icon={Calendar}
+          label="Exit Date"
+          value={formatDate(currentOrganization.exitDate)}
+        />
+      )}
+      <InfoRow icon={User} label="Manager" value={currentOrganization.manager} />
+      <InfoRow icon={Briefcase} label="Department" value={currentOrganization.department} />
+      <InfoRow icon={Briefcase} label="Work Mode" value={emp.workMode} />
+      <InfoRow icon={Clock} label="Notice Period" value={emp.noticePeriod} />
+    </div>
+  ) : (
+    <div className="py-6 text-center text-gray-500">
+      This employee is not working currently.
+    </div>
+  )}
+</Card>
 
         {/* ── Experience Timeline ── */}
-        <Card icon={History} title="Previous Work History" iconColor="text-[#0d9488]">
+        <Card
+          icon={History}
+          title="Previous Work History"
+          iconColor="text-[#0d9488]"
+        >
           <div className="space-y-0">
-            {previousOrgs
-              .slice(0, showAllExp ? undefined : 2)
-              .map((org, i) => (
-                <div key={i} className="flex gap-4 pb-5 last:pb-0">
-                  {/* Timeline spine */}
-                  <div className="flex flex-col items-center">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#0d9488] mt-1 flex-shrink-0" />
-                    {i < (showAllExp ? previousOrgs.length : Math.min(2, previousOrgs.length)) - 1 && (
-                      <div className="w-px flex-1 bg-[#0d9488]/20 mt-1" />
-                    )}
-                  </div>
+            {workHistory.length > 0 &&
+              workHistory
+                .slice(0, showAllExp ? undefined : 2)
+                .map((org, i) => (
+                  <div key={org.userExperienceId} className="flex gap-4 pb-5 last:pb-0">
+                    {/* Timeline */}
+                    <div className="flex flex-col items-center">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#0d9488] mt-1 flex-shrink-0" />
 
-                  <div className="flex-1 min-w-0 -mt-0.5">
-                    {/* Role + status */}
-                    <div className="flex items-start justify-between gap-2 flex-wrap">
-                      <div>
-                        <p className="text-sm font-semibold text-gray-900">{org.role}</p>
-                        <p className="text-xs text-gray-500">{org.companyName}</p>
+                      {i < (showAllExp ? workHistory.length : Math.min(2, workHistory.length)) - 1 && (
+                        <div className="w-px flex-1 bg-[#0d9488]/20 mt-1" />
+                      )}
+                    </div>
+
+                    <div className="flex-1 min-w-0 -mt-0.5">
+                      {/* Role + status */}
+                      <div className="flex items-start justify-between gap-2 flex-wrap">
+                        <div>
+                          <p className="text-sm font-semibold text-gray-900">{org.role}</p>
+                          <p className="text-xs text-gray-500">{org.companyName}</p>
+                        </div>
+                        <StatusBadge status={org.status} />
                       </div>
-                      <StatusBadge status={org.status} />
-                    </div>
 
-                    {/* Dates + tenure */}
-                    <div className="flex items-center gap-2 mt-1.5 text-xs text-gray-400">
-                      <Calendar className="w-3 h-3" />
-                      <span>{formatDate(org.joinDate)} — {org.exitDate ? formatDate(org.exitDate) : "Present"}</span>
-                      <span className="text-gray-200">·</span>
-                      <Clock className="w-3 h-3" />
-                      <span>{calculateTenure(org.joinDate, org.exitDate)}</span>
-                    </div>
+                      {/* Dates + tenure */}
+                      <div className="flex items-center gap-2 mt-1.5 text-xs text-gray-400">
+                        <Calendar className="w-3 h-3" />
+                        <span>{formatDate(org.joinDate)} — {org.exitDate ? formatDate(org.exitDate) : "Present"}</span>
+                        <span className="text-gray-200">·</span>
+                        <Clock className="w-3 h-3" />
+                        <span>{calculateTenure(org.joinDate, org.exitDate)}</span>
+                      </div>
 
-                    {/* Rating */}
-                    <div className="mt-1.5">
+                      {/* Rating */}
+                      {/* <div className="mt-1.5">
                       <StarRating rating={org.rating} />
-                    </div>
+                    </div> */}
 
-                    {/* Exit reason box */}
-                    {org.reasonForLeaving && (
-                      <div className="mt-2 px-3 py-2 bg-yellow-50 border border-yellow-100 rounded text-xs">
-                        <span className="font-medium text-yellow-800">Exit Reason: </span>
-                        <span className="text-yellow-700">{org.reasonForLeaving}</span>
-                      </div>
-                    )}
+                      {/* Exit reason box */}
+                      {org.reasonForLeaving && (
+                        <div className="mt-2 px-3 py-2 bg-yellow-50 border border-yellow-100 rounded text-xs">
+                          <span className="font-medium text-yellow-800">Exit Reason: </span>
+                          <span className="text-yellow-700">{org.reasonForLeaving}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
           </div>
 
-          {previousOrgs.length > 2 && (
+          {organizations.length > 2 && (
             <button
               onClick={() => setShowAllExp((v) => !v)}
               className="mt-3 text-xs text-[#0d9488] font-semibold hover:underline"
             >
-              {showAllExp ? "Show less" : `Show ${previousOrgs.length - 2} more`}
+              {showAllExp ? "Show less" : `Show ${organizations.length - 2} more`}
             </button>
           )}
         </Card>
@@ -574,7 +598,7 @@ export const SearchEmployeeDetails = () => {
     </div>
   );
 };
-export default SearchEmployeeDetails;
+export default ProfilePage;
 
 
 
