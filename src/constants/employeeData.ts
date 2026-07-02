@@ -70,7 +70,7 @@ export const employees = {
       joinDate: "2025-05-01", 
       exitDate: "2025-06-31", 
       role: "Junior Software Engineer Intern", 
-      status: "resigned", 
+      status: "completed", 
       rating: 4.5, 
       reasonForLeaving: "Internship completion" 
     },
@@ -82,7 +82,7 @@ export const employees = {
       joinDate: "2025-03-01", 
       exitDate: "2025-05-31", 
       role: "React & Next.js Developer Trainee", 
-      status: "resigned", 
+      status: "completed", 
       rating: 4.6, 
       reasonForLeaving: "Internship completion" 
     },
@@ -106,7 +106,7 @@ export const employees = {
       joinDate: "2024-07-01", 
       exitDate: "2024-08-31", 
       role: "Web Designer Intern", 
-      status: "active", 
+      status: "terminated", 
       rating: 4.2, 
       reasonForLeaving: "Internship completion" 
     }
