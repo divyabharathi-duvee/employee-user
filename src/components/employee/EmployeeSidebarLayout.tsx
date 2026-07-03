@@ -13,7 +13,7 @@ export type EmployeeSection =
   | 'overview'
   | 'profile'
   | 'organization'
-  | 'searchOrganizations'
+  | 'search-company'
   | 'achievements'
   | 'feedback'
   | 'chatbox'
@@ -26,14 +26,12 @@ interface NavItem {
 }
 
 interface Props {
-  activeSection: EmployeeSection;
   employeeName: string;
   employeeDesignation: string;
   children: React.ReactNode;
 }
 
 export const EmployeeSidebarLayout = ({
-  activeSection,
   employeeName,
   employeeDesignation,
   children,
@@ -46,7 +44,7 @@ export const EmployeeSidebarLayout = ({
     { id: 'overview', label: t('employeePortal.overview'), icon: LayoutDashboard },
     { id: 'profile', label: t('employeePortal.myProfile'), icon: User },
     { id: 'organization', label: t('employeePortal.organizations'), icon: Building2 },
-    { id: 'searchOrganizations', label: t('employeePortal.searchCompany'), icon: Search},
+    { id: 'search-company', label: t('employeePortal.searchCompany'), icon: Search},
     { id: 'achievements', label: t('employeePortal.achievements'), icon: Trophy },
     { id: 'feedback', label: t('employeePortal.feedback'), icon: MessageSquare },
     { id: 'chatbox', label: t('employeePortal.chatBox'), icon: MessageCircleMore },
@@ -64,7 +62,7 @@ export const EmployeeSidebarLayout = ({
     }`;
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full bg-[#EFF6FF]">
       {/* Logo */}
       <div className="px-6 py-5 border-b border-gray-100">
         <div className="flex items-center gap-3">

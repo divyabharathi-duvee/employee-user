@@ -33,7 +33,18 @@ const yearOf = (ds: string): string => {
 };
 
 function buildHTML(): string {
-  const { currentOrg, previousOrgs, achievements, education, skills } = emp;
+  const { organizations, achievements, education, skills } = emp;
+
+  const currentOrg = organizations.find(org => org.status === "active" || org.workStatus === "active") || {
+    role: "N/A",
+    companyName: "N/A",
+    department: "N/A",
+    manager: "N/A",
+    joinDate: new Date().toISOString(),
+    status: "inactive"
+  };
+
+  const previousOrgs = organizations.filter(org => org.status !== "active" && org.workStatus !== "active");
 
   const skillChips = skills
     .map(s => `<span class="skill">${s}</span>`)
@@ -41,7 +52,7 @@ function buildHTML(): string {
 
   const workHistory = previousOrgs
     .map(
-      (org, i) => `
+      (org: any, i: number) => `
       <div class="tl-item">
         <div class="tl-spine">
           <div class="tl-dot"></div>

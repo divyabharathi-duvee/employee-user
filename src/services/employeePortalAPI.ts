@@ -44,6 +44,10 @@ export const employeePortalAPI = {
       localStorage.setItem('employee_token', response.data.token);
       localStorage.setItem('employee_user', JSON.stringify(response.data.employee));
     }
+    console.log({
+  aadharNumber,
+  password,
+});
     return response.data;
   },
 

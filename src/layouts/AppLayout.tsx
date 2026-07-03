@@ -1,57 +1,22 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { employeePortalAPI } from '../../services/employeePortalAPI';
-import { EmployeeSidebarLayout } from '../../components/employee/EmployeeSidebarLayout';
-import type { EmployeeSection } from '../../components/employee/EmployeeSidebarLayout';
-import { EmployeeOverview } from './sections/EmployeeOverview';
-import { BasicProfile } from './sections/BasicProfile';
-import { Organizations } from './sections/Organizations';
-import { Achievements } from './sections/Achievements';
-import { FeedbackSection } from './sections/FeedbackSection';
-import ChatBox from './sections/ChatBox';
+import { Outlet, useNavigate } from 'react-router-dom';
+import { employeePortalAPI } from '../services/employeePortalAPI';
+import { EmployeeSidebarLayout } from '../components/employee/EmployeeSidebarLayout';
+import type { Employee } from '../types';
+import { Card } from '../components/Card';
 import { AlertTriangle } from 'lucide-react';
-import { Card } from '../../components/Card';
-import { Button } from '../../components/Button';
-import type { Employee } from '../../types';
-import SearchOrganizations from '../../pages/employee/sections/SearchOrganizations';
-import { DocumentsSection } from './sections/DocumentsSection';
 
-
-export const EmployeeDashboard = () => {
+export function AppLayout() {
   const navigate = useNavigate();
-  
-  const { section } = useParams<{ section: string }>();
-  
   const [employee, setEmployee] = useState<Employee | null>(null);
   const [loading, setLoading] = useState(true);
   const [showDisputeModal, setShowDisputeModal] = useState(false);
   const [disputeReason, setDisputeReason] = useState('');
   const [disputeLoading, setDisputeLoading] = useState(false);
 
-  const validSections: EmployeeSection[] = [
-    'overview',
-    'profile',
-    'organization',
-    'searchOrganizations',
-    'achievements',
-    'feedback',
-    'chatbox',
-    'documents',
-  ];
-
   useEffect(() => {
     fetchProfile();
   }, []);
-
-  useEffect(() => {
-    if (!section || !validSections.includes(section as EmployeeSection)) {
-      navigate('/overview', { replace: true });
-    }
-  }, [section, navigate]);
-
-  const currentSection = validSections.includes(section as EmployeeSection)
-    ? (section as EmployeeSection)
-    : 'overview';
 
   const fetchProfile = async () => {
     try {
@@ -107,44 +72,6 @@ export const EmployeeDashboard = () => {
     }
   };
 
-
-  const renderCurrentView = () => {
-    const viewMap: Record<EmployeeSection, React.ReactNode> = {
-      'overview': (
-        <EmployeeOverview
-          employee={employee!}
-          onSectionChange={(targetSection) => navigate(`/${targetSection}`)}
-          onAcknowledge={handleAcknowledge}
-          onDispute={() => setShowDisputeModal(true)}
-          onDownloadCertificate={handleDownloadCertificate}
-        />
-      ),
-      'profile': (
-        <div className="space-y-6">
-          <BasicProfile
-            employee={employee!}
-            onUpdateEmployee={(fields) => setEmployee(prev => prev ? { ...prev, ...fields } : null)}
-          />
-          
-        </div>
-      ),
-      'organization': (
-        <Organizations
-          employee={employee!}
-          view="current"
-          onDownloadCertificate={handleDownloadCertificate}
-        />
-      ),
-      'achievements': <Achievements />,
-      'searchOrganizations': <SearchOrganizations/>,
-      'feedback': <FeedbackSection />,
-      'chatbox': <ChatBox />,
-      'documents':<DocumentsSection/>
-    };
-
-    return viewMap[currentSection] || <div className="p-6">Section Not Found</div>;
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -160,11 +87,16 @@ export const EmployeeDashboard = () => {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <Card className="max-w-md">
-          <div className="text-center">
+          <div className="text-center p-6">
             <AlertTriangle className="w-16 h-16 text-red-600 mx-auto mb-4" />
             <h2 className="text-xl font-bold text-gray-900 mb-2">Profile Not Found</h2>
             <p className="text-gray-600 mb-4">Unable to load your profile.</p>
-            <Button onClick={() => navigate('/login')}>Back to Login</Button>
+            <button
+              onClick={() => navigate('/login')}
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            >
+              Back to Login
+            </button>
           </div>
         </Card>
       </div>
@@ -174,11 +106,16 @@ export const EmployeeDashboard = () => {
   return (
     <>
       <EmployeeSidebarLayout
-        activeSection={currentSection}
         employeeName={employee.name}
         employeeDesignation={employee.designation}
       >
-        {renderCurrentView()}
+        <Outlet context={{
+          employee,
+          setEmployee,
+          handleDownloadCertificate,
+          handleAcknowledge,
+          setShowDisputeModal
+        }} />
       </EmployeeSidebarLayout>
 
       {/* Dispute Modal Component */}
@@ -196,20 +133,23 @@ export const EmployeeDashboard = () => {
               onChange={(e) => setDisputeReason(e.target.value)}
             />
             <div className="flex gap-3 mt-4">
-              <Button onClick={handleDispute} disabled={disputeLoading} className="flex-1">
+              <button
+                onClick={handleDispute}
+                disabled={disputeLoading}
+                className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg disabled:opacity-50 font-medium text-sm transition-colors"
+              >
                 {disputeLoading ? 'Filing...' : 'File Dispute'}
-              </Button>
-              <Button
+              </button>
+              <button
                 onClick={() => { setShowDisputeModal(false); setDisputeReason(''); }}
-                variant="outline"
-                className="flex-1"
+                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 font-medium text-sm transition-colors"
               >
                 Cancel
-              </Button>
+              </button>
             </div>
           </div>
         </div>
       )}
     </>
   );
-};
+}
