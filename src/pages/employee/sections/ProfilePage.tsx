@@ -4,7 +4,7 @@ import {
   AlertCircle, Award, Briefcase, Building2, Calendar,
   Clock, CreditCard, FileText, GraduationCap, Heart,
   History, Mail, MapPin, Phone, Star, Trophy,
-  User, UserCheck, Zap, Pencil, UserRound, Plus, Trash2, X,
+  User, UserCheck, Zap, Pencil, UserRound, Plus, Trash2, X,Download
 } from "lucide-react";
 import EditProfile from "./Components/profile/EditProfile"
 import EditEducation from "./Components/education/EditEducation"
@@ -12,6 +12,7 @@ import AddEducation from "./Components/education/AddEducation"
 import AddSkills from "./Components/skills/AddSkills";
 import AddContact from "./Components/contact/AddContact";
 import EditContact from "./Components/contact/EditContact";
+import { openResumePDF } from "../../../utils/resumeGenerator";
 
 // ── Static Employee Data ──────────────────────────────────────────────────────
 const employee = employees;
@@ -209,6 +210,16 @@ const currentOrganization = organizations.find(
               <h1 className="text-lg font-bold text-gray-900">{emp.fullName}</h1>
               <StatusBadge status={organizations[0]?.status} />
               {/* <button className="flex ml-120 gap-2"><Pencil size={20} className="mt-1" /></button> */}
+             <button
+  onClick={openResumePDF}
+  className="flex items-center gap-1.5 px-4 py-2 rounded-xl ml-auto shrink-0
+             bg-[#0d9488] hover:bg-[#0f766e] active:scale-95
+             text-white text-xs font-semibold
+             shadow-sm shadow-teal-200 transition-all"
+>
+  <Download size={13} />
+  Download PDF
+</button>
             </div>
             <p className="text-sm text-[#0d9488] font-medium mt-0.5">{organizations[0]?.role}</p>
             {/* <p className="text-xs text-gray-500 mt-0.5">Employee ID: {emp.employeeId}</p> */}

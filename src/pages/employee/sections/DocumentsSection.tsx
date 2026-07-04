@@ -1,13 +1,22 @@
 import { useState } from 'react';
 import {
   FolderOpen, Building2, GraduationCap, Upload, Plus,
-  Trash2, Check, AlertCircle, FileText, Paperclip,
+  Trash2, Check, AlertCircle, Paperclip,
+  ChevronDown, CreditCard, ShieldCheck,
 } from 'lucide-react';
 import { Card } from '../../../components/Card';
 
 const BANKING_KEY = 'employee_banking_info';
-const EDUCATION_KEY = 'employee_education_certs';
 const CUSTOM_DOCS_KEY = 'employee_custom_docs';
+const COMMON_DOCS_KEY = 'employee_common_docs';
+
+const COMMON_DOC_TYPES = [
+  { key: 'aadhaar',          label: 'Aadhaar Card',      description: '12-digit UIDAI unique identity proof', required: true  },
+  { key: 'pan',              label: 'PAN Card',           description: 'Income Tax Permanent Account Number',  required: false },
+  { key: 'voter_id',         label: 'Voter ID',           description: 'Election Commission of India card',    required: false },
+  { key: 'driving_license',  label: 'Driving License',    description: 'Motor Vehicles Department license',     required: false },
+  { key: 'ration_card',      label: 'Ration Card',        description: 'Public Distribution System card',      required: false },
+] as const;
 
 interface BankingInfo {
   uanNumber: string;
@@ -18,11 +27,12 @@ interface BankingInfo {
   documentName?: string;
 }
 
-interface EducationCert {
-  id: string;
-  name: string;
+interface CommonDoc {
+  key: string;
+  label: string;
   fileName?: string;
   fileExt?: string;
+  fileSize?: string;
   uploaded: boolean;
 }
 
@@ -51,17 +61,17 @@ const getInitialBanking = (): BankingInfo => {
   }
 };
 
-const getInitialCerts = (): EducationCert[] => {
+const getInitialCustomDocs = (): CustomDoc[] => {
   try {
-    return JSON.parse(localStorage.getItem(EDUCATION_KEY) || '[]');
+    return JSON.parse(localStorage.getItem(CUSTOM_DOCS_KEY) || '[]');
   } catch {
     return [];
   }
 };
 
-const getInitialCustomDocs = (): CustomDoc[] => {
+const getInitialCommonDocs = (): CommonDoc[] => {
   try {
-    return JSON.parse(localStorage.getItem(CUSTOM_DOCS_KEY) || '[]');
+    return JSON.parse(localStorage.getItem(COMMON_DOCS_KEY) || '[]');
   } catch {
     return [];
   }
@@ -91,13 +101,43 @@ export const DocumentsSection = () => {
   const [bankingSaved, setBankingSaved] = useState(false);
   const [bankingErrors, setBankingErrors] = useState<Partial<Record<string, string>>>({});
 
-  const [certs, setCerts] = useState<EducationCert[]>(getInitialCerts);
-  const [newCertName, setNewCertName] = useState('');
-  const [addingCert, setAddingCert] = useState(false);
-
   const [customDocs, setCustomDocs] = useState<CustomDoc[]>(getInitialCustomDocs);
   const [newDocName, setNewDocName] = useState('');
   const [addingDoc, setAddingDoc] = useState(false);
+
+  const [commonDocs, setCommonDocs] = useState<CommonDoc[]>(getInitialCommonDocs);
+  const [showDocDropdown, setShowDocDropdown] = useState(false);
+
+  const availableTypes = COMMON_DOC_TYPES.filter(t => !commonDocs.find(d => d.key === t.key));
+
+  const handleAddCommonDoc = (key: string) => {
+    const typeInfo = COMMON_DOC_TYPES.find(t => t.key === key)!;
+    const newDoc: CommonDoc = { key, label: typeInfo.label, uploaded: false };
+    const updated = [...commonDocs, newDoc];
+    setCommonDocs(updated);
+    localStorage.setItem(COMMON_DOCS_KEY, JSON.stringify(updated));
+    setShowDocDropdown(false);
+  };
+
+  const handleCommonDocUpload = (key: string, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const ext = file.name.split('.').pop() || '';
+      const updated = commonDocs.map(d =>
+        d.key === key
+          ? { ...d, uploaded: true, fileName: file.name, fileExt: ext, fileSize: formatFileSize(file.size) }
+          : d
+      );
+      setCommonDocs(updated);
+      localStorage.setItem(COMMON_DOCS_KEY, JSON.stringify(updated));
+    }
+  };
+
+  const handleDeleteCommonDoc = (key: string) => {
+    const updated = commonDocs.filter(d => d.key !== key);
+    setCommonDocs(updated);
+    localStorage.setItem(COMMON_DOCS_KEY, JSON.stringify(updated));
+  };
 
   const validateBanking = () => {
     const errors: Partial<Record<string, string>> = {};
@@ -127,22 +167,6 @@ export const DocumentsSection = () => {
   const handleBankingDocUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) setBanking(prev => ({ ...prev, documentUploaded: true, documentName: file.name }));
-  };
-
-  const handleAddCert = () => {
-    if (!newCertName.trim()) return;
-    const cert: EducationCert = { id: Date.now().toString(), name: newCertName.trim(), uploaded: false };
-    const updated = [...certs, cert];
-    setCerts(updated);
-    localStorage.setItem(EDUCATION_KEY, JSON.stringify(updated));
-    setNewCertName('');
-    setAddingCert(false);
-  };
-
-  const handleDeleteCert = (certId: string) => {
-    const updated = certs.filter(c => c.id !== certId);
-    setCerts(updated);
-    localStorage.setItem(EDUCATION_KEY, JSON.stringify(updated));
   };
 
   const handleAddDoc = () => {
@@ -175,18 +199,6 @@ export const DocumentsSection = () => {
     localStorage.setItem(CUSTOM_DOCS_KEY, JSON.stringify(updated));
   };
 
-  const handleCertUploadWithExt = (certId: string, e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const ext = file.name.split('.').pop() || '';
-      const updated = certs.map(c =>
-        c.id === certId ? { ...c, uploaded: true, fileName: file.name, fileExt: ext } : c
-      );
-      setCerts(updated);
-      localStorage.setItem(EDUCATION_KEY, JSON.stringify(updated));
-    }
-  };
-
   const isBankingComplete =
     banking.uanNumber && banking.accountNumber && banking.ifscCode && banking.panNumber;
 
@@ -199,7 +211,7 @@ export const DocumentsSection = () => {
            Employee Documents
         </h1>
         <p className="text-gray-500 text-sm mt-1">
-          Manage your banking details, educational certificates, and custom documents
+          Manage your banking details, common requirements, and custom documents
         </p>
       </div>
 
@@ -228,7 +240,7 @@ export const DocumentsSection = () => {
           }`}
         >
           <GraduationCap className="w-4 h-4" />
-          Educational Certificates
+          Common Requirements
         </button>
         <button
           onClick={() => setActiveTab('custom')}
@@ -430,148 +442,185 @@ export const DocumentsSection = () => {
         </div>
       )}
 
-      {/* ── EDUCATION TAB ── */}
+      {/* ── COMMON REQUIREMENTS TAB ── */}
       {activeTab === 'education' && (
         <div className="space-y-4">
+
+          {/* Click-outside backdrop for dropdown */}
+          {showDocDropdown && (
+            <div className="fixed inset-0 z-[5]" onClick={() => setShowDocDropdown(false)} />
+          )}
+
           {/* Tab Header */}
           <div className="flex items-start justify-between flex-wrap gap-3">
             <div>
-              <h2 className="text-lg font-semibold text-gray-900">Educational Certificates</h2>
+              <h2 className="text-lg font-semibold text-gray-900">Common Requirements</h2>
               <p className="text-sm text-gray-500 mt-0.5">
-                Add and upload your academic &amp; professional certificates
+                Select a document type, then upload the corresponding file
               </p>
             </div>
-            <button
-              onClick={() => setAddingCert(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium transition-colors"
-            >
-              <Plus className="w-4 h-4" /> Add Certificate
-            </button>
+
+            {/* Dropdown trigger */}
+            <div className="relative z-10">
+              <button
+                onClick={() => setShowDocDropdown(p => !p)}
+                disabled={availableTypes.length === 0}
+                className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700
+                           disabled:opacity-40 disabled:cursor-not-allowed
+                           text-white rounded-xl text-sm font-medium transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                Select Document
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showDocDropdown ? 'rotate-180' : ''}`} />
+              </button>
+
+              {showDocDropdown && (
+                <div className="absolute right-0 top-full mt-1.5 w-68 bg-white border border-gray-200
+                               rounded-xl shadow-xl z-20 overflow-hidden"
+                     style={{ minWidth: '260px' }}>
+                  <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider px-4 pt-3 pb-1">
+                    Available Documents
+                  </p>
+                  {availableTypes.map(type => (
+                    <button
+                      key={type.key}
+                      onClick={() => handleAddCommonDoc(type.key)}
+                      className="w-full flex items-start gap-3 px-4 py-3 hover:bg-blue-50
+                                 transition-colors text-left border-t border-gray-100 first:border-0"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <CreditCard className="w-4 h-4 text-blue-600" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold text-gray-900">
+                          {type.label}
+                          {type.required && (
+                            <span className="ml-1.5 text-[10px] text-red-500 font-bold">Required</span>
+                          )}
+                        </p>
+                        <p className="text-xs text-gray-400 mt-0.5">{type.description}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Add Certificate Form */}
-          {addingCert && (
-            <Card>
-              <div className="space-y-3">
-                <h3 className="font-semibold text-gray-900">New Certificate</h3>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Certificate Name
-                  </label>
-                  <input
-                    autoFocus
-                    type="text"
-                    value={newCertName}
-                    onChange={e => setNewCertName(e.target.value)}
-                    onKeyDown={e => e.key === 'Enter' && handleAddCert()}
-                    placeholder="e.g. 10th Grade Marksheet, B.Tech Degree, AWS Certification..."
-                    className="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div className="flex gap-2 justify-end">
-                  <button
-                    onClick={() => { setAddingCert(false); setNewCertName(''); }}
-                    className="px-4 py-2 text-sm text-gray-600 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    onClick={handleAddCert}
-                    disabled={!newCertName.trim()}
-                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white rounded-xl text-sm font-medium transition-colors"
-                  >
-                    <Plus className="w-4 h-4" /> Add
-                  </button>
-                </div>
-              </div>
-            </Card>
-          )}
-
-          {/* Empty State */}
-          {certs.length === 0 && !addingCert && (
-            <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-12 text-center">
-              <GraduationCap className="w-12 h-12 text-gray-200 mx-auto mb-3" />
-              <p className="text-gray-500 font-medium">No certificates added yet</p>
-              <p className="text-gray-400 text-sm mt-1">
-                Click "Add Certificate" to upload your educational documents
+          {/* Aadhaar mandatory notice (only when not added yet) */}
+          {!commonDocs.find(d => d.key === 'aadhaar') && (
+            <div className="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl">
+              <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-amber-800">
+                <span className="font-semibold">Aadhaar Card is required.</span>{' '}
+                Select it from the dropdown above — it is mandatory for all employees.
               </p>
             </div>
           )}
 
-          {/* Certificates List */}
-          {certs.length > 0 && (
-            <div className="space-y-3">
-              {certs.map(cert => (
+          {/* Empty state */}
+          {commonDocs.length === 0 && (
+            <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-12 text-center">
+              <ShieldCheck className="w-12 h-12 text-gray-200 mx-auto mb-3" />
+              <p className="text-gray-500 font-medium">No identity documents added yet</p>
+              <p className="text-gray-400 text-sm mt-1">
+                Click <span className="font-medium text-gray-500">"Select Document"</span> to add Aadhaar, PAN, Voter ID, or other ID proofs
+              </p>
+            </div>
+          )}
+
+          {/* All-added notice */}
+          {availableTypes.length === 0 && commonDocs.length > 0 && (
+            <div className="flex items-center gap-2 px-4 py-3 bg-green-50 border border-green-200 rounded-xl">
+              <Check className="w-4 h-4 text-green-600 flex-shrink-0" />
+              <p className="text-sm text-green-800 font-medium">All available document types have been added.</p>
+            </div>
+          )}
+
+          {/* Document cards */}
+          <div className="space-y-3">
+            {commonDocs.map(doc => {
+              const typeInfo = COMMON_DOC_TYPES.find(t => t.key === doc.key)!;
+              return (
                 <div
-                  key={cert.id}
+                  key={doc.key}
                   className="bg-white border border-gray-200 rounded-2xl p-4 hover:shadow-sm transition-shadow"
                 >
                   <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+
                     {/* Icon */}
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                        cert.uploaded ? 'bg-green-100' : 'bg-gray-100'
-                      }`}
-                    >
-                      <FileText
-                        className={`w-5 h-5 ${cert.uploaded ? 'text-green-600' : 'text-gray-400'}`}
-                      />
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                      doc.uploaded ? 'bg-green-100' : 'bg-orange-50'
+                    }`}>
+                      <CreditCard className={`w-5 h-5 ${doc.uploaded ? 'text-green-600' : 'text-orange-400'}`} />
                     </div>
 
-                    {/* Name + status */}
+                    {/* Label + description + upload status */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <p className="font-medium text-gray-900 text-sm truncate">{cert.name}</p>
-                        {cert.fileExt && (
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold uppercase ${getExtColor(cert.fileExt)}`}>
-                            {cert.fileExt}
+                        <p className="font-semibold text-gray-900 text-sm">{doc.label}</p>
+                        {typeInfo.required && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-red-100 text-red-600 font-semibold">
+                            Required
+                          </span>
+                        )}
+                        {doc.uploaded && (
+                          <span className="flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold">
+                            <Check className="w-2.5 h-2.5" /> Uploaded
+                          </span>
+                        )}
+                        {doc.fileExt && (
+                          <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold uppercase ${getExtColor(doc.fileExt)}`}>
+                            {doc.fileExt}
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-1 mt-0.5 text-xs text-gray-500">
-                        {cert.uploaded ? (
+                      <p className="text-xs text-gray-400 mt-0.5">{typeInfo.description}</p>
+                      <div className="flex items-center gap-1.5 mt-1 text-xs">
+                        {doc.uploaded ? (
                           <>
                             <Check className="w-3 h-3 text-green-600" />
-                            <span className="text-green-600 truncate max-w-[200px]">
-                              {cert.fileName}
-                            </span>
+                            <span className="text-green-600 truncate max-w-[200px]">{doc.fileName}</span>
+                            {doc.fileSize && <span className="text-gray-400">· {doc.fileSize}</span>}
                           </>
                         ) : (
-                          <span>No file uploaded</span>
+                          <span className="text-gray-400">No file uploaded — only {doc.label} accepted here</span>
                         )}
                       </div>
                     </div>
 
                     {/* Actions */}
                     <div className="flex items-center gap-2 flex-shrink-0 ml-auto">
-                      <label
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                          cert.uploaded
-                            ? 'bg-green-50 text-green-700 hover:bg-green-100'
-                            : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
-                        }`}
-                      >
+                      <label className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
+                                        cursor-pointer transition-colors ${
+                        doc.uploaded
+                          ? 'bg-green-50 text-green-700 hover:bg-green-100'
+                          : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                      }`}>
                         <input
                           type="file"
                           className="hidden"
-                          onChange={e => handleCertUploadWithExt(cert.id, e)}
+                          accept=".pdf,.jpg,.jpeg,.png"
+                          onChange={e => handleCommonDocUpload(doc.key, e)}
                         />
                         <Upload className="w-3.5 h-3.5" />
-                        {cert.uploaded ? 'Replace' : 'Upload'}
+                        {doc.uploaded ? 'Replace' : 'Upload File'}
                       </label>
                       <button
-                        onClick={() => handleDeleteCert(cert.id)}
+                        onClick={() => handleDeleteCommonDoc(doc.key)}
                         className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
-                        title="Remove certificate"
+                        title="Remove document"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
+
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+              );
+            })}
+          </div>
+
         </div>
       )}
 

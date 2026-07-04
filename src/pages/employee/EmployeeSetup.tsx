@@ -266,12 +266,12 @@ export const EmployeeSetup = () => {
             >
               Already have an account? Login
             </Link>
-            <Link
+            {/* <Link
               to="/login"
               className="block text-sm text-gray-600 hover:text-gray-800"
             >
               HR Login →
-            </Link>
+            </Link> */}
           </div>
         </div>
 
