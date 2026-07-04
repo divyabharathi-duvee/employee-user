@@ -21,7 +21,7 @@ const currentOrg = employee.organizations.find(
 
 const bg_color =
   currentOrg?.status === "active"
-    ? "bg-green-300"
+    ? "bg-green-200"
     : currentOrg?.status === "resigned"
     ? "bg-blue-300"
     : currentOrg?.status === "terminated"
@@ -454,24 +454,6 @@ const currentOrganization = organizations.find(
           ))}
         </Card>
 
-
-        {/* ── Skills ── */}
-        {/* <Card icon={Zap} title={
-          <div className="flex justify-between items-center min-w-[815px]"><span>Skills</span>
-            <button onClick={() => handleEdit("personal")} className="flex gap-4"><Pencil size={20} className="mt-1" />
-              <Plus size={22} className="mt-1" /></button></div>
-        }>
-          <div className="flex flex-wrap gap-2">
-            {emp.skills.map((skill) => (
-              <span
-                key={skill}
-                className="px-3 py-1 bg-[#e6f4f1] text-[#0d9488] text-xs font-semibold rounded-full border border-[#99d6ce]"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </Card> */}
 
         {/* skills */}
 

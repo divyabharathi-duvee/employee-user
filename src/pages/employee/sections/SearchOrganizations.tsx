@@ -1,118 +1,194 @@
-import { Building2, Search, Eye, Landmark, MapPin, Phone, Users, CircleCheck } from 'lucide-react';
+import { Building2, Search, Eye, Landmark, MapPin, Phone, Globe, BadgeCheck, X } from 'lucide-react';
 import { companies } from '../../../constants/companies';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export default function SearchOrganizations() {
+function formatEmployees(count: number): string {
+  if (count >= 100000) return `${(count / 1000).toFixed(0)}K+`;
+  if (count >= 1000) return `${(count / 1000).toFixed(0)}K`;
+  return count.toString();
+}
 
+export default function SearchOrganizations() {
   const [data, setData] = useState("");
   const router = useNavigate();
-
-
-  const getLogoColor = (logo: string) => {
-    const firstLetter = logo.charAt(0).toUpperCase();
-
-    if (['A', 'B', 'C', 'D'].includes(firstLetter))
-      return 'bg-[#C9C3F5]';
-
-    if (['E', 'F', 'G', 'H'].includes(firstLetter))
-      return 'bg-[#F5C3A3]';
-
-    if (['I', 'J', 'K', 'L'].includes(firstLetter))
-      return 'bg-[#A3F5D4]';
-
-    if (['M', 'N', 'O', 'P'].includes(firstLetter))
-      return 'bg-[#A3D4F5]';
-
-    if (['Q', 'R', 'S', 'T'].includes(firstLetter))
-      return 'bg-[#F5A3C3]';
-
-    return 'bg-gray-300';
-  };
 
   const filteredCompany =
     data.trim() === ""
       ? []
       : companies.filter((filterCompany) =>
-        filterCompany.name.toLowerCase().includes(data.toLowerCase())
-      );
+          filterCompany.name.toLowerCase().includes(data.toLowerCase())
+        );
 
   return (
-    <div>
-      <div className='grid px-3'>
-        <div className=''>
-          <h1 className='text-2xl font-bold'>Search Company</h1>
-          <p className='text-[#757D8B] text-sm'>Find your Companies here...</p>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-violet-50/40 p-6">
 
-        <div className='relative mt-8'>
-          <Search
-            className='absolute left-3 top-[50%] -translate-y-1/2
-                 w-4 h-4 text-[#155DFC]  pointer-events-none '
-          />
-          <input
-            placeholder="Search Company"
-            className='text-black pl-9 pr-4 py-2.5 w-150 rounded-lg shadow focus:outline-none'
-            value={data}
-            onChange={(e) => setData(e.target.value)} />
+      {/* Header */}
+      <div className="mb-8">
+        <div className="flex items-center gap-3 mb-1.5">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-violet-700 flex items-center justify-center shadow-sm shadow-violet-200">
+            <Building2 className="w-4 h-4 text-white" />
+          </div>
+          <h1 className="text-2xl font-bold text-gray-900">Search Organizations</h1>
         </div>
+        <p className="text-gray-400 text-sm ml-12">Discover companies and explore career opportunities.</p>
       </div>
 
-      {data.trim() === "" ? (
-        <div className="bg-white min-h-screen rounded-2xl border border-gray-200 p-12 mt-10 ml-2 text-center">
-          <Building2 className="w-12 h-12 text-gray-200 mx-auto mb-3" />
-          <p className="text-gray-500 font-medium">No Companies Yet</p>
-          <p className="text-gray-400 text-sm mt-1">Go search for a company</p>
-        </div>
-      ) : filteredCompany.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-200 p-12 mt-10 ml-2 text-center">
-          <p className="text-gray-500 font-medium">No Companies Found</p>
-        </div>
-      ) : null}
+      {/* Search bar */}
+      <div className="relative mb-6 max-w-2xl">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+        <input
+          placeholder="Search by company name..."
+          className="w-full pl-11 pr-10 py-3.5 bg-white border border-gray-200 rounded-xl
+                     text-sm text-gray-800 placeholder:text-gray-400
+                     focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-400
+                     transition-all shadow-sm"
+          value={data}
+          onChange={(e) => setData(e.target.value)}
+        />
+        {data && (
+          <button
+            onClick={() => setData("")}
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors text-gray-400 hover:text-gray-600"
+          >
+            <X size={12} />
+          </button>
+        )}
+      </div>
 
-      {/* Company card */}
+      {/* Results count */}
+      {data.trim() !== "" && filteredCompany.length > 0 && (
+        <p className="text-xs text-gray-400 mb-5">
+          Found <span className="font-semibold text-violet-600">{filteredCompany.length}</span>{" "}
+          {filteredCompany.length === 1 ? "company" : "companies"} for &ldquo;{data}&rdquo;
+        </p>
+      )}
 
-      {/*new  */}
-      <div>
-        {filteredCompany.map((filtercompany) => (
+      {/* Empty state — default */}
+      {data.trim() === "" && (
+        <div className="flex flex-col items-center justify-center bg-white rounded-2xl border border-gray-100 py-24 text-center shadow-sm">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-50 to-violet-100 border border-violet-100 flex items-center justify-center mb-4">
+            <Building2 className="w-7 h-7 text-violet-400" />
+          </div>
+          <p className="text-gray-800 font-semibold text-base">Find your next workplace</p>
+          <p className="text-gray-400 text-sm mt-1.5 max-w-xs leading-relaxed">
+            Type a company name above to discover organizations and explore open opportunities.
+          </p>
+        </div>
+      )}
+
+      {/* Empty state — no results */}
+      {data.trim() !== "" && filteredCompany.length === 0 && (
+        <div className="flex flex-col items-center justify-center bg-white rounded-2xl border border-gray-100 py-24 text-center shadow-sm">
+          <div className="w-16 h-16 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center mb-4">
+            <Search className="w-7 h-7 text-gray-300" />
+          </div>
+          <p className="text-gray-800 font-semibold text-base">No results found</p>
+          <p className="text-gray-400 text-sm mt-1.5">
+            No companies matched &ldquo;<span className="font-medium text-gray-600">{data}</span>&rdquo;
+          </p>
+        </div>
+      )}
+
+      {/* Company cards grid */}
+      <div className="flex flex-col gap-4">
+        {filteredCompany.map((company) => (
           <div
-            key={filtercompany.id}
-            className='bg-white  text-sm flex w-210 justify-between items-center shadow-xl mt-10 ml-2 rounded-2xl p-3'>
-
-            {/* logo */}
-            <div className='flex gap-3 items-center'>
-              <div className={`h-15 w-15   rounded-lg flex items-center justify-center text-black text-xl font-bold ${getLogoColor(filtercompany?.logo)}`}>
-                <img src="" alt="" />
-                {filtercompany?.logo}
+            key={company.id}
+            className="group bg-white border border-gray-100 rounded-2xl p-5
+                       hover:border-violet-200 hover:shadow-lg hover:shadow-violet-50/60
+                       transition-all duration-200"
+          >
+            {/* Top row: Logo + Name + Hiring badge */}
+            <div className="flex items-start justify-between gap-3 mb-3.5">
+              <div className="flex items-center gap-3.5">
+                <div className="w-12 h-12 shrink-0 rounded-xl border border-gray-100 bg-gray-50 flex items-center justify-center overflow-hidden">
+                  {company.logo ? (
+                    <img src={company.logo} alt={company.name} className="w-9 h-9 object-contain" />
+                  ) : (
+                    <Building2 className="w-5 h-5 text-gray-300" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <h2 className="text-sm font-bold text-gray-900 truncate">{company.name}</h2>
+                    {company.verified && (
+                      <BadgeCheck size={15} className="text-blue-500 shrink-0" />
+                    )}
+                  </div>
+                  <p className="text-xs text-gray-400 mt-0.5 truncate">{company.industry}</p>
+                </div>
               </div>
-              <div className='flex flex-col gap-1'>
-                <h1 className='text-lg font-bold'>{filtercompany.name}</h1>
-                <p>{filtercompany.industry}</p>
-                <span className='flex gap-1'><MapPin size={14} className='text-[#DE3E3E] mt-1' /> {filtercompany.location}</span>
-                <span className='flex gap-1'><Landmark size={14} className='text-[#FFAE6E]
-                                mt-1' /> {filtercompany.gst}</span>
+              {company.hiring ? (
+                <span className="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse" />
+                  Hiring
+                </span>
+              ) : (
+                <span className="shrink-0 flex items-center gap-1.5 text-xs font-medium text-gray-400 bg-gray-50 border border-gray-200 rounded-full px-2.5 py-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-gray-300 inline-block" />
+                  Not Hiring
+                </span>
+              )}
+            </div>
 
+            {/* Description */}
+            <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">
+              {company.description}
+            </p>
+
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-2 mb-4">
+              <div className="bg-gray-50 rounded-xl px-3 py-2 text-center">
+                <p className="text-xs font-bold text-gray-800">{formatEmployees(company.employees)}</p>
+                <p className="text-[10px] text-gray-400 mt-0.5">Employees</p>
+              </div>
+              <div className="bg-gray-50 rounded-xl px-3 py-2 text-center">
+                <p className="text-xs font-bold text-gray-800">{company.founded}</p>
+                <p className="text-[10px] text-gray-400 mt-0.5">Founded</p>
+              </div>
+              <div className="bg-gray-50 rounded-xl px-3 py-2 text-center">
+                <p className="text-xs font-bold text-gray-800">{company.type}</p>
+                <p className="text-[10px] text-gray-400 mt-0.5">Type</p>
               </div>
             </div>
-            {/* data */}
 
-            <div className='flex flex-col gap-1'>
-              <p className='flex gap-2'><Phone size={14} className='text-[#155DFC] mt-1' />{filtercompany.phone}</p>
-              <p className='flex gap-2'><Users size={14} className='text-[#6041DC] mt-1' />{filtercompany.employees} Employees</p>
-              <p className='border-2 rounded-2xl p-1 border-green-400 text-green-400 text-center flex gap-2 w-30 mt-2'><CircleCheck />Active</p>
+            {/* Meta chips */}
+            <div className="flex items-center gap-3 flex-wrap mb-4">
+              <span className="flex items-center gap-1 text-xs text-gray-400">
+                <MapPin size={11} className="text-red-400 fill-current shrink-0" />
+                {company.location}
+              </span>
+              <span className="flex items-center gap-1 text-xs text-gray-400">
+                <Globe size={11} className="text-blue-400 shrink-0" />
+                {company.website}
+              </span>
+              <span className="flex items-center gap-1 text-xs text-gray-400">
+                <Landmark size={11} className="text-amber-400 shrink-0" />
+                {company.gst}
+              </span>
             </div>
 
-            <div className=''>
-              <button className='flex px-7 py-1 rounded-[5px] gap-1 bg-[#6041DC] text-white font-bold text-sm' onClick={() => router('/searchOrganizations/company')}>
-                <Eye />
+            {/* Footer: phone + CTA */}
+            <div className="flex items-center justify-between pt-3.5 border-t border-gray-50">
+              <span className="flex items-center gap-1.5 text-xs text-gray-400">
+                <Phone size={11} className="text-blue-500 shrink-0" />
+                {company.phone}
+              </span>
+              <button
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl
+                           bg-violet-600 hover:bg-violet-700 active:scale-95
+                           text-white text-xs font-semibold transition-all
+                           shadow-sm shadow-violet-200 group-hover:shadow-violet-300"
+                onClick={() => router(`/view-comp/${company.id}`)}
+              >
+                <Eye size={13} />
                 View Profile
               </button>
             </div>
           </div>
         ))}
-
       </div>
-
-        </div>
-    );
+    </div>
+  );
 }

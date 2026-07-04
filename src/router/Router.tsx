@@ -13,10 +13,9 @@ import { EmployeeOverview } from '../pages/employee/sections/EmployeeOverview';
 import { BasicProfile } from '../pages/employee/sections/BasicProfile';
 import { Organizations } from '../pages/employee/sections/Organizations';
 import type { Employee } from '../types';
-import ViewCompanyDetails from '../pages/employee/sections/Viewcompanydetails';
+import ViewCompanyDetails from '../pages/employee/sections/ViewCompany/Viewcompanydetails';
 import { companies } from '../constants/companies';
 import { useParams } from 'react-router-dom';
-import ProfilePage from '../pages/employee/sections/ProfilePage';
 
 const OverviewWrapper = () => {
   const { employee, handleAcknowledge, setShowDisputeModal, handleDownloadCertificate } = useOutletContext<{
@@ -66,7 +65,6 @@ const OrganizationsWrapper = () => {
 
 const ViewCompanyDetailsWrapper = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const selectedCompany = companies.find((c: any) => String(c.id) === id);
 
   if (!selectedCompany) {
@@ -74,10 +72,7 @@ const ViewCompanyDetailsWrapper = () => {
   }
 
   return (
-    <ViewCompanyDetails
-      company={selectedCompany as any}
-      onBack={() => navigate('/search-company')}
-    />
+    <ViewCompanyDetails />
   );
 };
 

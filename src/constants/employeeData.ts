@@ -1,6 +1,7 @@
 export const employees = {
   keys: true,
   employeeId: "EMP002",
+  userId:"UI002",
   fullName: "Manikandan . S",
   employeeImage: "/employees/manikandan.jpg",
   gender: "Male",
@@ -16,6 +17,7 @@ export const employees = {
     current: { city: "Chennai", state: "Tamil Nadu", country: "India", pincode: "600001" },
     permanent: { city: "Chennai", state: "Tamil Nadu", country: "India", pincode: "600001" }
   },
+
   education: [
     { id: "edg001", degree: "B.Tech Information Technology", institution: "KSR College Of Engineering", startYear: "09-07-2020", endYear: "10-05-2024", cgpa: 7.0 }
   ],
