@@ -69,7 +69,6 @@ export default function ViewCompanyDetails() {
               <Mail className="w-5 h-5 text-violet-500" size={26} />
               {company.email}
             </div>
-
           </div>
 
         </div>
@@ -80,7 +79,6 @@ export default function ViewCompanyDetails() {
           </div>
           <div className="flex gap-2 justify-between font-semibold border bg-gray-100  border-gray-500 text-black px-4 py-2 rounded-xl">{company.founded} <p className="text-gray-500">Founded</p></div>
           <div className="flex gap-2 justify-between font-semibold border bg-gray-100  border-gray-500 text-black px-4 py-2 rounded-xl">{company.type} <p className="text-gray-500">Type</p></div>
-
         </div>
       </div>
 

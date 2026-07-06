@@ -57,7 +57,7 @@ export const FeedbackSection = () => {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Feedback & Reviews</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Feedback</h1>
         <p className="text-gray-500 text-sm mt-1">Share reviews with the organization and read peer feedback</p>
       </div>
 

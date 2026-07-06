@@ -45,8 +45,6 @@ export default function OverviewCompany({ comp }: OverviewCompanyProps) {
                     Visit Website
                 </button>
             </div>
-
-
         </div>
     )
 };

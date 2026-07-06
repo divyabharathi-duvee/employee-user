@@ -118,15 +118,7 @@ export default function ReviewsCompany({ comp }: ReviewsCompanyProps) {
                                 <div className="text-xs text-gray-500">
                                     {review.description}
                                 </div>
-
                             </div>
-
-                            {/* Review Time */}
-                            {/* <div className="flex justify-end">
-                                <span className="text-xs text-gray-500">
-                                    {review.reviewed_at}
-                                </span>
-                            </div> */}
                         </div>
                     )
                 )}
