@@ -4,7 +4,7 @@ import { employeePortalAPI } from '../../services/employeePortalAPI';
 import { Input } from '../../components/Input';
 import { Button } from '../../components/Button';
 import { TermsAndConditions } from '../../components/TermsAndConditions';
-import { validateAadhar, formatAadhar } from '../../utils/validation';
+import { validateAadhar, email } from '../../utils/validation';
 import { User, Lock, Calendar, AlertCircle, CheckCircle, Eye, EyeOff, FileText } from 'lucide-react';
 
 export const EmployeeSetup = () => {
@@ -28,7 +28,7 @@ export const EmployeeSetup = () => {
     const { name, value } = e.target;
     
     if (name === 'aadharNumber') {
-      const formatted = formatAadhar(value);
+      const formatted = email(value);
       setFormData(prev => ({ ...prev, [name]: formatted }));
     } else {
       setFormData(prev => ({ ...prev, [name]: value }));

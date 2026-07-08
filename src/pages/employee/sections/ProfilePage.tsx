@@ -212,6 +212,7 @@ const currentOrganization = organizations.find(
               {/* <button className="flex ml-120 gap-2"><Pencil size={20} className="mt-1" /></button> */}
              <button
   onClick={openResumePDF}
+  
   className="flex items-center gap-1.5 px-4 py-2 rounded-xl ml-auto shrink-0
              bg-[#0d9488] hover:bg-[#0f766e] active:scale-95
              text-white text-xs font-semibold
