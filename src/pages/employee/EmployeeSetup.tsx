@@ -10,7 +10,7 @@ import { User, Lock, Calendar, AlertCircle, CheckCircle, Eye, EyeOff, FileText }
 export const EmployeeSetup = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    aadharNumber: '',
+    email: '',
     dateOfBirth: '',
     password: '',
     confirmPassword: '',
@@ -43,9 +43,9 @@ export const EmployeeSetup = () => {
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
-    if (!formData.aadharNumber) {
-      newErrors.aadharNumber = 'Aadhar number is required';
-    } else if (!validateAadhar(formData.aadharNumber)) {
+    if (!formData.email) {
+      newErrors.aadharNumber = 'Email  is required';
+    } else if (!validateAadhar(formData.email)) {
       newErrors.aadharNumber = 'Invalid Aadhar number';
     }
 
@@ -83,7 +83,7 @@ export const EmployeeSetup = () => {
 
     try {
       await employeePortalAPI.setupPortal(
-        formData.aadharNumber,
+        formData.email,
         formData.dateOfBirth,
         formData.password
       );
@@ -143,12 +143,12 @@ export const EmployeeSetup = () => {
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <Input
-                  label="Aadhar Number"
+                  label="Email"
                   name="aadharNumber"
-                  value={formData.aadharNumber}
+                  value={formData.email}
                   onChange={handleChange}
                   error={errors.aadharNumber}
-                  placeholder="1234 5678 9012"
+                  placeholder="xxx@gmail.com"
                   maxLength={14}
                   icon={User}
                 />
@@ -266,12 +266,7 @@ export const EmployeeSetup = () => {
             >
               Already have an account? Login
             </Link>
-            {/* <Link
-              to="/login"
-              className="block text-sm text-gray-600 hover:text-gray-800"
-            >
-              HR Login →
-            </Link> */}
+    
           </div>
         </div>
 

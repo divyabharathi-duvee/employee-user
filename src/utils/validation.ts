@@ -1,9 +1,6 @@
-export const formatAadhar = (aadhar: string): string => {
-  // Remove all non-digits
-  const cleaned = aadhar.replace(/\D/g, '');
-  // Add space after every 4 digits
-  const formatted = cleaned.replace(/(\d{4})(?=\d)/g, '$1 ');
-  return formatted;
+export const email = (email: string): boolean => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email.trim());
 };
 
 export const validateAadhar = (aadhar: string): boolean => {
